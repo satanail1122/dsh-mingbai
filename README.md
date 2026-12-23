@@ -21,7 +21,7 @@
   - 契约缺口候选：信号没人接、字段只读没写者等 hint（`workspace_wiki_contracts`）
   - 诚实原则：歧义与未解析保留为「缺口」，不伪装成已解析的边
 - **增量更新**：按内容哈希只重解析变化文件；建图后改了源码会提示「可能过期」，更新仍由你手动触发
-- **本地语义检索**：内置 Semble 中文/英文代码搜索模型（可配置），查询走本地缓存
+- **本地语义检索**：随包内置一个**中文增强**静态嵌入模型（`models/semble-zh-qwen3-soupe1hn2judge-512d-int8`，31 MB，从 Qwen3-Embedding-0.6B 以 Model2Vec 方法蒸馏 + LLM-judge 相关性标注训练）：中文查询自动使用它（实测中文 nDCG@10 较 blink-code +67%，英文持平；基于自建数据集与单一真实项目验证，泛化效果未测，见模型卡与 `docs/semantic-real-eval.md`），英文查询回退上游 `blink-code-16M-int8`。首次使用需本机有 `uvx`（Python 工具链）；模型可在设置或 UI 下拉切换
 - **Agent 工具面**：`workspace_wiki_locate` / `search_code` / `search_nodes` / `neighbors` / `impact` / `resources` / `contracts` / `region` / `related` / `verify_change` / `projects` 等，全部只读
 - **自动接管**：首次建图成功后，插件常驻注入「明白 · 自动使用规则」系统段，并向项目根 `AGENTS.md`（及 agent.md / project.md / 已存在的 CLAUDE.md）写入受管提醒块——块外内容不动，首次修改留 `.mingbai-before-map.bak`。删除项目资料时一并清除。可在设置里关闭（`autoRoute: false` 全局关闭）。
 
@@ -99,6 +99,7 @@ node tests/eval/myim/score.mjs    # 金标评测（需本机已有对应地图�
 - `src/client/`、`client.js`：React 源码与单文件构建产物
 - `vendor/project-compass/`：固定版本的 MIT 静态分析核心（见 `THIRD_PARTY_NOTICES.md`）
 - `vendor/tree-sitter/`：Tree-sitter 运行时与语法 WASM
+- `models/`：随包中文语义检索模型（模型卡见目录内 README，训练与评测口径如实标注）
 - `tests/`：自动测试与评测题册；`docs/`：设计与评测记录
 
 ## 许可

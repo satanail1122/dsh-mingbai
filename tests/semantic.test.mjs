@@ -242,3 +242,17 @@ test('semantic route setModel validates against candidates and updates the activ
   assert.equal((await invoke({ action: 'setModel', model: 'auto' })).status, 200)
   assert.deepEqual(calls, ['/models/a', 'auto'])
 })
+
+test('bundled Chinese model becomes the zh default only when nothing else is pinned', async () => {
+  const { resolveSemanticConfig } = await import('../lib/semantic-config.js')
+  const bundled = '/opt/mingbai/models/semble-zh-qwen3-soupe1hn2judge-512d-int8'
+  const plain = resolveSemanticConfig({}, { profileDir: '', bundledZhModel: bundled })
+  assert.equal(plain.modelByLanguage.zh, bundled, 'no user config -> zh queries use the bundled model')
+  assert.equal(plain.modelByLanguage.en, undefined, 'English keeps the upstream blink default')
+  const pinned = resolveSemanticConfig({ semantic: { modelName: 'my/model' } }, { profileDir: '', bundledZhModel: bundled })
+  assert.equal(pinned.modelByLanguage.zh, undefined, 'an explicit modelName wins over the bundle')
+  const custom = resolveSemanticConfig({ semantic: { modelByLanguage: { zh: 'my/zh' } } }, { profileDir: '', bundledZhModel: bundled })
+  assert.equal(custom.modelByLanguage.zh, 'my/zh', 'an explicit zh mapping wins')
+  const none = resolveSemanticConfig({}, { profileDir: '' })
+  assert.equal(none.modelByLanguage.zh, undefined, 'without a bundled file nothing changes')
+})

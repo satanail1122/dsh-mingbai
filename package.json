@@ -34,6 +34,7 @@
     "client.js",
     "lib",
     "vendor",
+    "models",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
