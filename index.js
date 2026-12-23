@@ -14,9 +14,15 @@ import { createMapJobs } from './lib/map-jobs.js'
 import { MINGBAI_SKILL } from './lib/skill.js'
 import os from 'node:os'
 import path from 'node:path'
+import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 export const name = 'dsh-workspace-wiki'
 export const inject = ['webServer']
+
+/** Chinese-enhanced embedding model shipped inside the package (31 MB static table). */
+const BUNDLED_ZH_MODEL = path.join(path.dirname(fileURLToPath(import.meta.url)), 'models', 'semble-zh-qwen3-soupe1hn2judge-512d-int8')
+const bundledZhModel = fs.existsSync(path.join(BUNDLED_ZH_MODEL, 'model.safetensors')) ? BUNDLED_ZH_MODEL : ''
 
 export function apply(ctx, config = {}) {
   const options = {
@@ -32,12 +38,12 @@ export function apply(ctx, config = {}) {
   const llm = createHostLlm(ctx, config.ai || {})
   const ai = createAiWiki({ repo, llm, dataDir: config.dataDir, config: { ...(config.ai || {}), baseDir: options.baseDir }, projects: () => library.list(), library })
   const disposePersonalContext = installPersonalContext(ctx, { library, ai, baseDir: options.baseDir, mapDir, autoRoute: config.autoRoute !== false })
-  const semanticConfig = resolveSemanticConfig(config, { override: readSemanticOverride(dataDir) })
+  const semanticConfig = resolveSemanticConfig(config, { override: readSemanticOverride(dataDir), bundledZhModel })
   const semble = createSemble({ ...(config.semble || {}), semantic: semanticConfig, env: { ...(config.semble?.env || {}), ...(process.env.SEMBLE_CACHE_LOCATION ? { SEMBLE_CACHE_LOCATION: process.env.SEMBLE_CACHE_LOCATION } : {}) } })
   const semanticCacheRootPath = semanticCacheRoot(semanticConfig)
   function setSemanticModel(model) {
     writeSemanticOverride(dataDir, model)
-    const next = resolveSemanticConfig(config, { override: readSemanticOverride(dataDir) })
+    const next = resolveSemanticConfig(config, { override: readSemanticOverride(dataDir), bundledZhModel })
     semble.updateSemantic(next)
     return semble.describe()
   }

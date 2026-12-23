@@ -20,3 +20,11 @@ This bundle includes or builds upon the following MIT-licensed software.
 ## Development-only tools
 
 `esbuild` is used only to produce the committed `client.js`; it is not required at runtime.
+
+## Bundled semantic embedding model (`models/semble-zh-qwen3-soupe1hn2judge-512d-int8`)
+
+- Distillation method: [Model2Vec](https://github.com/MinishLab/model2vec) — MIT.
+- Base encoder: [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) — Apache-2.0 (weights not redistributed; the shipped artifact is a static embedding table distilled from it).
+- Retrieval stack it serves: [Semble](https://github.com/MinishLab/semble) — MIT; the English fallback model `minishlab/blink-code-16M-int8` and sparse model `minishlab/shimmer` are downloaded from HuggingFace at first use, not redistributed here.
+- Corpus: Chinese Wikipedia (CC-BY-SA, text used only to build the tokenizer corpus, not redistributed), CoIR task corpora, CSN-Zh.
+- The distilled model itself is released under this project's MIT license; see `models/.../README.md` for the training recipe and evaluation scope.
