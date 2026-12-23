@@ -1,0 +1,23 @@
+{
+  "dataset": "dataset-b",
+  "label": "blink-code",
+  "modelName": "minishlab/blink-code-16M-int8",
+  "cache": "<models>/data/semble-index-blink-code",
+  "languages": {
+    "en": {
+      "n": 110,
+      "errors": 0,
+      "metrics": {
+        "ndcg10_graded": 0.4902,
+        "ndcg10_binary": 0.279,
+        "mrr_graded": 0.5621,
+        "recall10_graded": 0.6061,
+        "file_mrr": 0.7613,
+        "file_hit5": 0.9364
+      },
+      "sec": 18.6
+    }
+  },
+  "startedAt": "2026-12-20T09:22:46.574Z",
+  "finishedAt": "2026-12-20T09:23:05.213Z"
+}

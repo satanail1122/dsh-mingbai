@@ -1,0 +1,2028 @@
+[
+ {
+  "id": "B1-001",
+  "repo": "<fixture>/workplace",
+  "query_zh": "用关键字搜笔记的时候，大小写会不会影响搜出来的结果",
+  "query_en": "Is keyword matching against a note's title and body case-insensitive",
+  "positives": [
+   {
+    "file": "booknotes/search.py",
+    "start_line": 5,
+    "end_line": 14,
+    "relevance": 2
+   },
+   {
+    "file": "tests/test_notes.py",
+    "start_line": 21,
+    "end_line": 23,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-002",
+  "repo": "<fixture>/workplace",
+  "query_zh": "搜索词是空的或者只打了几个空格，会返回什么",
+  "query_en": "What does a blank or whitespace-only search term return",
+  "positives": [
+   {
+    "file": "booknotes/search.py",
+    "start_line": 7,
+    "end_line": 9,
+    "relevance": 2
+   },
+   {
+    "file": "tests/test_notes.py",
+    "start_line": 25,
+    "end_line": 26,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-003",
+  "repo": "<fixture>/workplace",
+  "query_zh": "搜一个词的时候，标题和正文都会被找吗",
+  "query_en": "Are notes matched against both their title and their body text",
+  "positives": [
+   {
+    "file": "booknotes/search.py",
+    "start_line": 10,
+    "end_line": 14,
+    "relevance": 2
+   },
+   {
+    "file": "tests/test_notes.py",
+    "start_line": 17,
+    "end_line": 19,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-004",
+  "repo": "<fixture>/workplace",
+  "query_zh": "搜索是只找包含关键字的笔记，还是要完全一模一样才命中",
+  "query_en": "Does search use substring containment or exact equality",
+  "positives": [
+   {
+    "file": "booknotes/search.py",
+    "start_line": 10,
+    "end_line": 14,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-005",
+  "repo": "<fixture>/workplace",
+  "query_zh": "新加的笔记编号是怎么来的，会不会跟已有的重复",
+  "query_en": "How is a new note's id derived when adding through the command line",
+  "positives": [
+   {
+    "file": "booknotes/cli.py",
+    "start_line": 39,
+    "end_line": 49,
+    "relevance": 2
+   },
+   {
+    "file": "booknotes/storage.py",
+    "start_line": 12,
+    "end_line": 16,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-006",
+  "repo": "<fixture>/workplace",
+  "query_zh": "用命令行加一条笔记，需要提供哪些东西",
+  "query_en": "What must be supplied to add a note on the command line",
+  "positives": [
+   {
+    "file": "booknotes/cli.py",
+    "start_line": 22,
+    "end_line": 33,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-007",
+  "repo": "<fixture>/workplace",
+  "query_zh": "笔记数据保存在哪里，能不能换个位置存",
+  "query_en": "Where is the notes data file and can its location be changed",
+  "positives": [
+   {
+    "file": "booknotes/cli.py",
+    "start_line": 23,
+    "end_line": 25,
+    "relevance": 2
+   },
+   {
+    "file": "booknotes/cli.py",
+    "start_line": 11,
+    "end_line": 19,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-008",
+  "repo": "<fixture>/workplace",
+  "query_zh": "数据文件还不存在的时候，程序会报错还是照常用",
+  "query_en": "What happens when the notes data file does not exist yet",
+  "positives": [
+   {
+    "file": "booknotes/cli.py",
+    "start_line": 11,
+    "end_line": 15,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-009",
+  "repo": "<fixture>/workplace",
+  "query_zh": "每条笔记记录的时间戳是怎么来的，为什么命令行加出来的笔记时间全一样",
+  "query_en": "Where does the created timestamp come from and why is it constant for every CLI-added note",
+  "positives": [
+   {
+    "file": "booknotes/cli.py",
+    "start_line": 40,
+    "end_line": 46,
+    "relevance": 2
+   },
+   {
+    "file": "booknotes/models.py",
+    "start_line": 15,
+    "end_line": 17,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-010",
+  "repo": "<fixture>/workplace",
+  "query_zh": "列出全部笔记和搜索笔记，屏幕上打印出来的东西一样吗",
+  "query_en": "How do the list and search outputs differ",
+  "positives": [
+   {
+    "file": "booknotes/cli.py",
+    "start_line": 50,
+    "end_line": 55,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-011",
+  "repo": "<fixture>/workplace",
+  "query_zh": "给笔记贴标签是怎么传的，一次能贴好几个吗",
+  "query_en": "How are tags passed when adding a note and can several be given",
+  "positives": [
+   {
+    "file": "booknotes/cli.py",
+    "start_line": 26,
+    "end_line": 29,
+    "relevance": 2
+   },
+   {
+    "file": "booknotes/cli.py",
+    "start_line": 40,
+    "end_line": 47,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-012",
+  "repo": "<fixture>/workplace",
+  "query_zh": "删一条根本不存在的笔记会怎样",
+  "query_en": "What happens when deleting a note id that does not exist",
+  "positives": [
+   {
+    "file": "booknotes/storage.py",
+    "start_line": 21,
+    "end_line": 26,
+    "relevance": 2
+   },
+   {
+    "file": "tests/test_notes.py",
+    "start_line": 35,
+    "end_line": 37,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-013",
+  "repo": "<fixture>/workplace",
+  "query_zh": "笔记编号从几开始，每加一条按什么规律变",
+  "query_en": "What sequence do note ids follow",
+  "positives": [
+   {
+    "file": "booknotes/storage.py",
+    "start_line": 8,
+    "end_line": 16,
+    "relevance": 2
+   },
+   {
+    "file": "tests/test_notes.py",
+    "start_line": 30,
+    "end_line": 33,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-014",
+  "repo": "<fixture>/workplace",
+  "query_zh": "删掉一条笔记之后，删完剩下的笔记是怎么交回来的",
+  "query_en": "What does the delete operation return after removing a note",
+  "positives": [
+   {
+    "file": "booknotes/storage.py",
+    "start_line": 21,
+    "end_line": 26,
+    "relevance": 2
+   },
+   {
+    "file": "tests/test_notes.py",
+    "start_line": 39,
+    "end_line": 43,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-015",
+  "repo": "<fixture>/workplace",
+  "query_zh": "拿到全部笔记的列表后，在外面改这个列表，会不会把内部保存的数据也改掉",
+  "query_en": "Does the returned notes list alias the internal storage",
+  "positives": [
+   {
+    "file": "booknotes/storage.py",
+    "start_line": 18,
+    "end_line": 19,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-016",
+  "repo": "<fixture>/workplace",
+  "query_zh": "一条笔记记录里都包含哪些字段",
+  "query_en": "What fields does a note record carry",
+  "positives": [
+   {
+    "file": "booknotes/models.py",
+    "start_line": 7,
+    "end_line": 13,
+    "relevance": 2
+   },
+   {
+    "file": "frontend/types.ts",
+    "start_line": 1,
+    "end_line": 7,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-017",
+  "repo": "<fixture>/workplace",
+  "query_zh": "创建笔记的时候没填时间，时间戳会被自动补上吗，补成什么格式",
+  "query_en": "Is the creation timestamp auto-filled when omitted and in what format",
+  "positives": [
+   {
+    "file": "booknotes/models.py",
+    "start_line": 15,
+    "end_line": 17,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-018",
+  "repo": "<fixture>/workplace",
+  "query_zh": "加笔记的时候不传标签，标签默认会是什么",
+  "query_en": "What is the default tags value when tags are not provided",
+  "positives": [
+   {
+    "file": "booknotes/models.py",
+    "start_line": 9,
+    "end_line": 13,
+    "relevance": 2
+   },
+   {
+    "file": "booknotes/storage.py",
+    "start_line": 12,
+    "end_line": 16,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-019",
+  "repo": "<fixture>/workplace",
+  "query_zh": "把一条笔记转成可以存盘的字典时，各个字段是怎么带出去的",
+  "query_en": "How are a note's fields serialized into a dictionary",
+  "positives": [
+   {
+    "file": "booknotes/models.py",
+    "start_line": 19,
+    "end_line": 26,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-020",
+  "repo": "<fixture>/workplace",
+  "query_zh": "导出的笔记是按什么顺序排列的",
+  "query_en": "In what order are notes exported",
+  "positives": [
+   {
+    "file": "scripts/export_notes.py",
+    "start_line": 8,
+    "end_line": 13,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-021",
+  "repo": "<fixture>/workplace",
+  "query_zh": "导出出来的文件里，每条笔记长什么样",
+  "query_en": "What format does the export produce for each note",
+  "positives": [
+   {
+    "file": "scripts/export_notes.py",
+    "start_line": 8,
+    "end_line": 13,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-022",
+  "repo": "<fixture>/workplace",
+  "query_zh": "导出脚本的命令行参数给错了，会怎样提示、返回什么",
+  "query_en": "What happens when the export script is called with the wrong arguments",
+  "positives": [
+   {
+    "file": "scripts/export_notes.py",
+    "start_line": 16,
+    "end_line": 22,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-023",
+  "repo": "<fixture>/workplace",
+  "query_zh": "往一个已经有内容的文件里再导出一遍，原来的内容还在吗",
+  "query_en": "Does exporting to an existing file overwrite its previous content",
+  "positives": [
+   {
+    "file": "scripts/export_notes.py",
+    "start_line": 8,
+    "end_line": 22,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-024",
+  "repo": "<fixture>/workplace",
+  "query_zh": "列表里每条笔记的摘要最多显示多少个字，超出部分怎么处理",
+  "query_en": "What is the maximum length of the short preview text and how is the overflow handled",
+  "positives": [
+   {
+    "file": "frontend/summary.ts",
+    "start_line": 4,
+    "end_line": 8,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-025",
+  "repo": "<fixture>/workplace",
+  "query_zh": "列表里每一条笔记，除了标题之外还显示了什么",
+  "query_en": "What does each list line render besides the title",
+  "positives": [
+   {
+    "file": "frontend/summary.ts",
+    "start_line": 10,
+    "end_line": 12,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-026",
+  "repo": "<fixture>/workplace",
+  "query_zh": "正文里的换行和连续空格，到了摘要里会变成什么样",
+  "query_en": "How are whitespace runs in the body normalized in the preview text",
+  "positives": [
+   {
+    "file": "frontend/summary.ts",
+    "start_line": 4,
+    "end_line": 8,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-027",
+  "repo": "<fixture>/workplace",
+  "query_zh": "摘要截断是按字符还是按字节，中文和表情符号会不会被截坏",
+  "query_en": "Is the preview text cut by characters or bytes, and can a Chinese character or emoji be split",
+  "positives": [
+   {
+    "file": "frontend/summary.ts",
+    "start_line": 4,
+    "end_line": 8,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-028",
+  "repo": "<fixture>/workplace",
+  "query_zh": "搜索命中的时候，怎么区分命中的是标题还是正文",
+  "query_en": "How does a search result record whether the title or the body matched",
+  "positives": [
+   {
+    "file": "frontend/types.ts",
+    "start_line": 9,
+    "end_line": 12,
+    "relevance": 2
+   },
+   {
+    "file": "booknotes/search.py",
+    "start_line": 10,
+    "end_line": 14,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-029",
+  "repo": "<fixture>/workplace",
+  "query_zh": "网页端拿到的笔记结构，和命令行那边用的结构一样吗",
+  "query_en": "How does the frontend note shape compare to the CLI data model",
+  "positives": [
+   {
+    "file": "frontend/types.ts",
+    "start_line": 1,
+    "end_line": 7,
+    "relevance": 2
+   },
+   {
+    "file": "booknotes/models.py",
+    "start_line": 7,
+    "end_line": 13,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-030",
+  "repo": "<fixture>/workplace",
+  "query_zh": "有没有测试专门验证英文大小写混着写也能搜到",
+  "query_en": "Which test covers mixed-case English search",
+  "positives": [
+   {
+    "file": "tests/test_notes.py",
+    "start_line": 21,
+    "end_line": 23,
+    "relevance": 2
+   },
+   {
+    "file": "booknotes/search.py",
+    "start_line": 5,
+    "end_line": 14,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-031",
+  "repo": "<fixture>/workplace",
+  "query_zh": "删除笔记这件事有没有被测试覆盖，都测了哪些情况",
+  "query_en": "Which cases of note deletion do the tests cover",
+  "positives": [
+   {
+    "file": "tests/test_notes.py",
+    "start_line": 35,
+    "end_line": 43,
+    "relevance": 2
+   },
+   {
+    "file": "booknotes/storage.py",
+    "start_line": 21,
+    "end_line": 26,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-032",
+  "repo": "<fixture>/workplace",
+  "query_zh": "这个读书笔记工具现在的版本号是多少",
+  "query_en": "What version does the package report",
+  "positives": [
+   {
+    "file": "booknotes/__init__.py",
+    "start_line": 1,
+    "end_line": 2,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-033",
+  "repo": "<fixture>/workplace",
+  "query_zh": "命令行添加笔记和程序内部的内存存储，是不是同一套编号逻辑",
+  "query_en": "Do the CLI add path and the in-memory store share the same id logic",
+  "positives": [
+   {
+    "file": "booknotes/cli.py",
+    "start_line": 39,
+    "end_line": 49,
+    "relevance": 2
+   },
+   {
+    "file": "booknotes/storage.py",
+    "start_line": 12,
+    "end_line": 16,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B1-034",
+  "repo": "<fixture>/workplace",
+  "query_zh": "一个词在标题和正文里都出现了，这条笔记会在结果里出现两次吗",
+  "query_en": "Can a note appear twice when both its title and body contain the keyword",
+  "positives": [
+   {
+    "file": "booknotes/search.py",
+    "start_line": 10,
+    "end_line": 14,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B1-035",
+  "repo": "<fixture>/workplace",
+  "query_zh": "导出的时候如果两条笔记的创建时间一样，先后顺序还稳定吗",
+  "query_en": "Is the export order stable when two notes share the same creation time",
+  "positives": [
+   {
+    "file": "scripts/export_notes.py",
+    "start_line": 8,
+    "end_line": 13,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-001",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "什么样的命令会被当成是在跑测试",
+  "query_en": "Which shell commands are recognized as test runs",
+  "positives": [
+   {
+    "file": "lib/domain/evidence.js",
+    "start_line": 13,
+    "end_line": 21,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/evidence.js",
+    "start_line": 58,
+    "end_line": 67,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-002",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "测试跑完之后，程序靠什么判断这次是过了还是挂了",
+  "query_en": "How is a settled test run classified as passing or failing from its rendered output",
+  "positives": [
+   {
+    "file": "lib/domain/evidence.js",
+    "start_line": 233,
+    "end_line": 255,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/evidence.js",
+    "start_line": 45,
+    "end_line": 52,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-003",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "测试命令后面用分号或竖线又接了一条别的命令，这次的测试还算数吗",
+  "query_en": "When a shell continuation masks the test runner's exit status, is the run still counted as test evidence",
+  "positives": [
+   {
+    "file": "lib/domain/evidence.js",
+    "start_line": 149,
+    "end_line": 178,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-004",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "测试跑到一半被用户停掉，或者被挪到后台接着跑，会算通过还是失败",
+  "query_en": "How are human-stopped or background-promoted test runs classified",
+  "positives": [
+   {
+    "file": "lib/domain/evidence.js",
+    "start_line": 36,
+    "end_line": 44,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/evidence.js",
+    "start_line": 233,
+    "end_line": 255,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-005",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "这套工作纪律总共有哪几个阶段，先后顺序是什么",
+  "query_en": "What are the discipline stages and their order",
+  "positives": [
+   {
+    "file": "lib/domain/stages.js",
+    "start_line": 19,
+    "end_line": 21,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/stages.js",
+    "start_line": 27,
+    "end_line": 30,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-006",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "成功提交一次需求之后，会话会走到哪个阶段；提交失败呢",
+  "query_en": "Which stage does a successful spec commit advance the session to, and what happens when the call fails",
+  "positives": [
+   {
+    "file": "lib/domain/stages.js",
+    "start_line": 27,
+    "end_line": 30,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/stages.js",
+    "start_line": 121,
+    "end_line": 133,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-007",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "测试失败一次、通过一次，红绿状态分别怎么变；改完代码之后绿色的状态还稳吗",
+  "query_en": "How do failing and passing runs update the red/green state and how does an implementation edit re-arm the green gate",
+  "positives": [
+   {
+    "file": "lib/domain/stages.js",
+    "start_line": 144,
+    "end_line": 154,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/stages.js",
+    "start_line": 96,
+    "end_line": 119,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-008",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "程序靠什么判断一个任务描述是不是太模糊、需要先问清楚再动手",
+  "query_en": "How is a user task judged too vague to edit without a requirements grill",
+  "positives": [
+   {
+    "file": "lib/domain/vagueness.js",
+    "start_line": 46,
+    "end_line": 55,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-009",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "任务里带了文件名、路径或者带引号的词，还会被当成模糊任务吗",
+  "query_en": "Does naming an artifact, a path, or a quoted keyword keep a short task from being vague",
+  "positives": [
+   {
+    "file": "lib/domain/vagueness.js",
+    "start_line": 14,
+    "end_line": 21,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/vagueness.js",
+    "start_line": 46,
+    "end_line": 55,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-010",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "交付前的那道质量门禁一共检查哪几个方面",
+  "query_en": "What four phases compose the delivery quality checklist",
+  "positives": [
+   {
+    "file": "lib/domain/gate.js",
+    "start_line": 35,
+    "end_line": 35,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/gate.js",
+    "start_line": 36,
+    "end_line": 44,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-011",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "门禁最终是放行还是打回，是怎么定的；警告和跳过会影响最终结论吗",
+  "query_en": "How is the binary verdict derived and do warnings or skipped phases affect it",
+  "positives": [
+   {
+    "file": "lib/domain/gate.js",
+    "start_line": 638,
+    "end_line": 640,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/gate.js",
+    "start_line": 616,
+    "end_line": 629,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-012",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "审查意见里如果带上了密钥、口令或者令牌，会怎么处理",
+  "query_en": "How are secrets inside reviewer finding text scrubbed before storage",
+  "positives": [
+   {
+    "file": "lib/domain/gate.js",
+    "start_line": 667,
+    "end_line": 678,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-013",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "状态栏那一行最长允许多少个字符，这个限制是怎么定出来的",
+  "query_en": "What is the hard length budget of the one-line status value and where does it come from",
+  "positives": [
+   {
+    "file": "lib/domain/projection.js",
+    "start_line": 35,
+    "end_line": 35,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/projection.js",
+    "start_line": 22,
+    "end_line": 34,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-014",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "目标描述特别长的时候，状态行里怎么处理它",
+  "query_en": "How is an over-long spec goal clipped on the status line",
+  "positives": [
+   {
+    "file": "lib/domain/projection.js",
+    "start_line": 199,
+    "end_line": 217,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/projection.js",
+    "start_line": 43,
+    "end_line": 43,
+    "relevance": 1
+   },
+   {
+    "file": "lib/domain/projection.js",
+    "start_line": 255,
+    "end_line": 263,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-015",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "截断文字的时候会不会把表情符号从中间劈成两半",
+  "query_en": "Does truncation ever split a surrogate pair such as an emoji",
+  "positives": [
+   {
+    "file": "lib/domain/projection.js",
+    "start_line": 281,
+    "end_line": 285,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/projection.js",
+    "start_line": 255,
+    "end_line": 263,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-016",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "交付结论是怎么推出来的：没提交需求、一行代码没改、最后一次测试是红的，各是什么结论",
+  "query_en": "How is the delivery verdict derived from the spec, edits, and the latest test outcome",
+  "positives": [
+   {
+    "file": "lib/domain/report.js",
+    "start_line": 130,
+    "end_line": 153,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-017",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "逐维度核验的时候，怎么保证没有哪个维度被悄悄漏掉",
+  "query_en": "How does per-dimension verification ensure no dimension is silently dropped",
+  "positives": [
+   {
+    "file": "lib/grill/index.js",
+    "start_line": 491,
+    "end_line": 501,
+    "relevance": 2
+   },
+   {
+    "file": "lib/domain/report.js",
+    "start_line": 237,
+    "end_line": 269,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-018",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "提交需求规格时必须把哪六个方面都写清楚",
+  "query_en": "Which six requirement dimensions must a committed spec fill in",
+  "positives": [
+   {
+    "file": "lib/domain/vocabulary.js",
+    "start_line": 9,
+    "end_line": 11,
+    "relevance": 2
+   },
+   {
+    "file": "lib/grill/index.js",
+    "start_line": 174,
+    "end_line": 181,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-019",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "六个方面里有一个留空就提交，会发生什么",
+  "query_en": "What happens when a spec dimension is empty at commit time",
+  "positives": [
+   {
+    "file": "lib/grill/index.js",
+    "start_line": 222,
+    "end_line": 228,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-020",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "核验流程因为各种原因跑不起来的时候，报告本身会跟着报错吗",
+  "query_en": "When the verification workflow cannot run, does the report call still succeed",
+  "positives": [
+   {
+    "file": "lib/grill/index.js",
+    "start_line": 449,
+    "end_line": 519,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-021",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "这套守卫有三档强度，分别是提醒、询问还是直接拦",
+  "query_en": "What are the three guard intensities and their consequences",
+  "positives": [
+   {
+    "file": "lib/guard/index.js",
+    "start_line": 15,
+    "end_line": 22,
+    "relevance": 2
+   },
+   {
+    "file": "lib/guard/index.js",
+    "start_line": 427,
+    "end_line": 465,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-022",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "在什么情况下改实现代码会被红绿门拦下来",
+  "query_en": "Which implementation edits does the red/green gate challenge",
+  "positives": [
+   {
+    "file": "lib/guard/index.js",
+    "start_line": 471,
+    "end_line": 519,
+    "relevance": 2
+   },
+   {
+    "file": "lib/guard/index.js",
+    "start_line": 467,
+    "end_line": 470,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-023",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "一轮对话要结束的时候，什么情况会提醒补交付报告、什么情况会触发对抗审查",
+  "query_en": "At turn end, what triggers the delivery-report reminder versus the adversary review",
+  "positives": [
+   {
+    "file": "lib/guard/index.js",
+    "start_line": 544,
+    "end_line": 608,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-024",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "跑 CI 的命令行工具退出码有几种，分别代表什么结果",
+  "query_en": "What do the CI tool's exit codes mean",
+  "positives": [
+   {
+    "file": "lib/ci.js",
+    "start_line": 14,
+    "end_line": 15,
+    "relevance": 2
+   },
+   {
+    "file": "lib/ci.js",
+    "start_line": 59,
+    "end_line": 77,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-025",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "公告事件发出去之后，还会有哪些事后抽查",
+  "query_en": "Which post-commit checks validate the announcement events",
+  "positives": [
+   {
+    "file": "lib/invariant.js",
+    "start_line": 43,
+    "end_line": 100,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-026",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "老版本会话里留下的通知记录，现在还能认出来吗",
+  "query_en": "Can notice records written by older release lines still be recognized",
+  "positives": [
+   {
+    "file": "lib/events.js",
+    "start_line": 44,
+    "end_line": 51,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-027",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "读会话日志的时候，新旧两个版本的接口是怎么兼容的",
+  "query_en": "How does the session log accessor stay compatible across harness versions",
+  "positives": [
+   {
+    "file": "lib/session-events.js",
+    "start_line": 15,
+    "end_line": 24,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-028",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "开关命令写状态之前，怎么探知宿主到底能不能把状态持久化存下来",
+  "query_en": "How does the switch command detect whether the host can durably store the state event",
+  "positives": [
+   {
+    "file": "lib/guard/command.js",
+    "start_line": 29,
+    "end_line": 55,
+    "relevance": 2
+   },
+   {
+    "file": "lib/guard/command.js",
+    "start_line": 82,
+    "end_line": 85,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-029",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "跑完整门禁的时候，四个阶段是怎么分工的，两个审查阶段是同时跑还是一个一个跑",
+  "query_en": "How does one full delivery check fold the deterministic phases and run the two reviewer phases",
+  "positives": [
+   {
+    "file": "lib/guard/gate.js",
+    "start_line": 353,
+    "end_line": 377,
+    "relevance": 2
+   },
+   {
+    "file": "lib/guard/gate.js",
+    "start_line": 378,
+    "end_line": 414,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-030",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "负责挑刺的审查者自己出故障了，会卡住整个回合吗",
+  "query_en": "What happens when the adversary critic itself fails to run",
+  "positives": [
+   {
+    "file": "lib/guard/review.js",
+    "start_line": 93,
+    "end_line": 149,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-031",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "审查发现的问题列出来的时候，是按什么顺序排的",
+  "query_en": "In what order are the review findings presented",
+  "positives": [
+   {
+    "file": "lib/guard/review.js",
+    "start_line": 62,
+    "end_line": 64,
+    "relevance": 2
+   },
+   {
+    "file": "lib/guard/review.js",
+    "start_line": 49,
+    "end_line": 54,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-032",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "需求还没定下来就动手写代码，这套技能要求先做什么",
+  "query_en": "What must happen before implementation when the requirements are unsettled",
+  "positives": [
+   {
+    "file": "skills/grill-requirements/SKILL.md",
+    "start_line": 52,
+    "end_line": 68,
+    "relevance": 2
+   },
+   {
+    "file": "skills/grill-requirements/SKILL.md",
+    "start_line": 74,
+    "end_line": 83,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-033",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "动手写代码前的对抗审查要从哪几个角度找毛病",
+  "query_en": "Which angles does the adversarial delivery review hunt objections from",
+  "positives": [
+   {
+    "file": "skills/delivery-review/SKILL.md",
+    "start_line": 24,
+    "end_line": 32,
+    "relevance": 2
+   }
+  ]
+ },
+ {
+  "id": "B2-034",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "提示文案支持中文吗，有没有哪部分故意不翻译",
+  "query_en": "Is the user-facing prose localized and which parts deliberately stay English",
+  "positives": [
+   {
+    "file": "lib/guard/prose.js",
+    "start_line": 104,
+    "end_line": 157,
+    "relevance": 2
+   },
+   {
+    "file": "lib/guard/prose.js",
+    "start_line": 1,
+    "end_line": 14,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B2-035",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-doublecheck",
+  "query_zh": "随插件自带的技能清单是怎么被发现的，描述信息从哪里解析出来",
+  "query_en": "How are the bundled skills discovered and their descriptions parsed",
+  "positives": [
+   {
+    "file": "lib/grill/provider.js",
+    "start_line": 41,
+    "end_line": 72,
+    "relevance": 2
+   },
+   {
+    "file": "lib/grill/provider.js",
+    "start_line": 130,
+    "end_line": 152,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-001",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "代码评审时，图片、音频、压缩包这类非代码文件是怎么被自动忽略掉的？",
+  "query_en": "How does change filtering automatically skip non-code resource files by extension and by excluded folder names?",
+  "positives": [
+   {
+    "file": "src/diff-filter.mjs",
+    "start_line": 5,
+    "end_line": 35,
+    "relevance": 2
+   },
+   {
+    "file": "src/diff-filter.mjs",
+    "start_line": 1,
+    "end_line": 4,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-002",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "像环境变量配置、SSH 私钥这类敏感文件，评审时怎么保证不会被读取和发送出去？",
+  "query_en": "How are credential files such as private keys and environment configs identified and excluded from review capture?",
+  "positives": [
+   {
+    "file": "src/secret-path.mjs",
+    "start_line": 2,
+    "end_line": 8,
+    "relevance": 2
+   },
+   {
+    "file": "src/git.mjs",
+    "start_line": 218,
+    "end_line": 224,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-003",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "插件怎么判断当前工作目录用的是 Git 还是 SVN 版本管理？",
+  "query_en": "How does snapshot capture detect whether a working copy is managed by Git or SVN?",
+  "positives": [
+   {
+    "file": "src/snapshot.mjs",
+    "start_line": 23,
+    "end_line": 37,
+    "relevance": 2
+   },
+   {
+    "file": "src/project-review-service.mjs",
+    "start_line": 36,
+    "end_line": 40,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-004",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "采集代码快照的时候如果有人同时改了文件，系统会发现吗？怎么保证最后评审的是同一份代码？",
+  "query_en": "How does capture re-verify every source, context and rule after collection so concurrent edits invalidate the snapshot?",
+  "positives": [
+   {
+    "file": "src/snapshot.mjs",
+    "start_line": 197,
+    "end_line": 217,
+    "relevance": 2
+   },
+   {
+    "file": "src/content.mjs",
+    "start_line": 84,
+    "end_line": 90,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-005",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "我只想评审已经 git add 暂存过的改动，工作区里其他没暂存的修改是怎么排除掉的？",
+  "query_en": "How does change scope filter status columns so a staged review only compares index entries against HEAD?",
+  "positives": [
+   {
+    "file": "src/git.mjs",
+    "start_line": 84,
+    "end_line": 101,
+    "relevance": 2
+   },
+   {
+    "file": "src/git.mjs",
+    "start_line": 104,
+    "end_line": 117,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-006",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "文件有未解决的合并冲突时，评审会硬着头皮审一半内容，还是直接把它拦下来？",
+  "query_en": "How are unresolved merge or index conflicts detected and blocked instead of reviewing partial sides?",
+  "positives": [
+   {
+    "file": "src/git.mjs",
+    "start_line": 234,
+    "end_line": 255,
+    "relevance": 2
+   },
+   {
+    "file": "src/git.mjs",
+    "start_line": 133,
+    "end_line": 147,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-007",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "评审模型每读一段代码都会记账吗？读取次数和字节数用超了会发生什么？",
+  "query_en": "How are model source reads metered against a shared call and output-byte budget, and what error is raised when it is exhausted?",
+  "positives": [
+   {
+    "file": "src/snapshot-reader.mjs",
+    "start_line": 26,
+    "end_line": 63,
+    "relevance": 2
+   },
+   {
+    "file": "src/snapshot-reader.mjs",
+    "start_line": 175,
+    "end_line": 176,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-008",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "读文件时如果碰到符号链接，或者文件正在被别的程序写入，插件怎么保证拿到的是可信内容？",
+  "query_en": "How does local file reading reject symbolic links and verify file identity before and after reading?",
+  "positives": [
+   {
+    "file": "src/content.mjs",
+    "start_line": 41,
+    "end_line": 91,
+    "relevance": 2
+   },
+   {
+    "file": "src/content.mjs",
+    "start_line": 8,
+    "end_line": 11,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-009",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "评审过程中模型来回读源码的轮数是有限的，轮数用完了系统怎么收场？",
+  "query_en": "How does the retrieval loop cap read rounds and force a final schema answer once the round budget is exhausted?",
+  "positives": [
+   {
+    "file": "src/retrieval-loop.mjs",
+    "start_line": 84,
+    "end_line": 120,
+    "relevance": 2
+   },
+   {
+    "file": "src/retrieval-loop.mjs",
+    "start_line": 56,
+    "end_line": 66,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-010",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "模型下一轮还要看之前已经给过的大段文件内容时，怎么避免把重复源码再塞一遍？",
+  "query_en": "How are repeated source bodies stripped from follow-up prompts, and how are oversized results omitted instead?",
+  "positives": [
+   {
+    "file": "src/retrieval-loop.mjs",
+    "start_line": 10,
+    "end_line": 39,
+    "relevance": 2
+   },
+   {
+    "file": "src/retrieval-loop.mjs",
+    "start_line": 245,
+    "end_line": 267,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-011",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "模型报告的问题如果行号和代码片段与实际文件对不上，会被当成无效结果丢掉吗？",
+  "query_en": "How are findings validated so line anchors and snippets must match the approved snapshot text exactly?",
+  "positives": [
+   {
+    "file": "src/review.mjs",
+    "start_line": 65,
+    "end_line": 93,
+    "relevance": 2
+   },
+   {
+    "file": "src/review.mjs",
+    "start_line": 57,
+    "end_line": 58,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-012",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "模型输出的标题或描述里带了特殊符号，会不会把生成的评审报告排版搞乱？",
+  "query_en": "How is model-supplied text escaped before it is rendered into Markdown reports?",
+  "positives": [
+   {
+    "file": "src/review.mjs",
+    "start_line": 879,
+    "end_line": 886,
+    "relevance": 2
+   },
+   {
+    "file": "src/review.mjs",
+    "start_line": 920,
+    "end_line": 926,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-013",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "模型指出的问题位置和实际代码有一点偏差时，系统会帮它自动找正确位置吗？什么情况下会拒绝修正？",
+  "query_en": "When and how are slightly-off finding anchors corrected against the source, and when is correction rejected?",
+  "positives": [
+   {
+    "file": "src/anchor-correction.mjs",
+    "start_line": 2,
+    "end_line": 19,
+    "relevance": 2
+   },
+   {
+    "file": "src/review.mjs",
+    "start_line": 540,
+    "end_line": 553,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-014",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "严重或高危的问题会不会再独立复核一遍？两轮结论不一致时会怎么办？",
+  "query_en": "How do critical and high findings get an independent counterevidence verification pass, and how are conflicting verdicts merged?",
+  "positives": [
+   {
+    "file": "src/counter-verification.mjs",
+    "start_line": 11,
+    "end_line": 51,
+    "relevance": 2
+   },
+   {
+    "file": "src/counter-verification.mjs",
+    "start_line": 4,
+    "end_line": 7,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-015",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "复核阶段模型要引用代码证据时，怎么保证它引用的是这轮真正读到的内容，而不是自己编的？",
+  "query_en": "How does candidate verification force evidence references to resolve against freshly issued read receipts?",
+  "positives": [
+   {
+    "file": "src/verification-loop.mjs",
+    "start_line": 95,
+    "end_line": 141,
+    "relevance": 2
+   },
+   {
+    "file": "src/evidence-receipts.mjs",
+    "start_line": 6,
+    "end_line": 32,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-016",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "模型返回的内容解析不成合法 JSON 时，插件会再问它一次吗？最多重试几次？",
+  "query_en": "How does the model adapter retry malformed JSON responses with an explicit correction request, and how many attempts are allowed?",
+  "positives": [
+   {
+    "file": "src/dsh-model.mjs",
+    "start_line": 251,
+    "end_line": 301,
+    "relevance": 2
+   },
+   {
+    "file": "src/dsh-model.mjs",
+    "start_line": 9,
+    "end_line": 10,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-018",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "先预览再执行评审，预览出来的计划和授权能一直有效吗？多久会失效？",
+  "query_en": "How long does a review preview stay valid, and how are expired or excessive previews evicted?",
+  "positives": [
+   {
+    "file": "src/service.mjs",
+    "start_line": 181,
+    "end_line": 185,
+    "relevance": 2
+   },
+   {
+    "file": "src/service.mjs",
+    "start_line": 109,
+    "end_line": 111,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-019",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "评审跑完之后才发现代码又变了，报告会被标记成过期吗？",
+  "query_en": "How does the service re-capture the repository after review and mark the report outdated when sources changed?",
+  "positives": [
+   {
+    "file": "src/service.mjs",
+    "start_line": 285,
+    "end_line": 295,
+    "relevance": 2
+   },
+   {
+    "file": "src/background-review.mjs",
+    "start_line": 35,
+    "end_line": 38,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-020",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "后台评审任务的中间结果怎么安全落盘？写到一半程序崩了，会丢数据或留下坏文件吗？",
+  "query_en": "How are background review job records persisted with temp files and atomic rename so failures cannot corrupt them?",
+  "positives": [
+   {
+    "file": "src/review-jobs.mjs",
+    "start_line": 55,
+    "end_line": 82,
+    "relevance": 2
+   },
+   {
+    "file": "src/review-jobs.mjs",
+    "start_line": 83,
+    "end_line": 84,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-022",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "评审执行过程中如果换了会话、工作目录或者模型，系统会发现并中止吗？",
+  "query_en": "How does the plugin detect agent, session, working-directory or model changes mid-review and reject the run?",
+  "positives": [
+   {
+    "file": "src/review-owner.mjs",
+    "start_line": 2,
+    "end_line": 19,
+    "relevance": 2
+   },
+   {
+    "file": "src/review-owner.mjs",
+    "start_line": 21,
+    "end_line": 24,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-023",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "中断过的评审重新开始时，哪些文件能直接复用上次的结论？什么条件下必须重审？",
+  "query_en": "Which completed file chains can be reused when resuming a review, and what identity conditions must hold?",
+  "positives": [
+   {
+    "file": "src/review-resume.mjs",
+    "start_line": 110,
+    "end_line": 176,
+    "relevance": 2
+   },
+   {
+    "file": "src/review-resume.mjs",
+    "start_line": 184,
+    "end_line": 198,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-024",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "因为预算不够被挂起的评审阶段（比如复核），之后会在什么条件下自动补跑？",
+  "query_en": "How are deferred review stages re-admitted and retried once their dependencies complete and reader capacity is released?",
+  "positives": [
+   {
+    "file": "src/stage-continuation.mjs",
+    "start_line": 47,
+    "end_line": 83,
+    "relevance": 2
+   },
+   {
+    "file": "src/stage-continuation.mjs",
+    "start_line": 2,
+    "end_line": 4,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-025",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "每个评审阶段的读取配额是怎么划分的？一个阶段用超了会不会挤占其他阶段？",
+  "query_en": "How does per-stage reader allocation reserve proportional floors over one shared ledger so no stage can starve others?",
+  "positives": [
+   {
+    "file": "src/review-reader-allocation.mjs",
+    "start_line": 17,
+    "end_line": 31,
+    "relevance": 2
+   },
+   {
+    "file": "src/review-reader-allocation.mjs",
+    "start_line": 110,
+    "end_line": 128,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-026",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "改动文件越多，模型允许读取源码的总次数和字节数会跟着变大吗？",
+  "query_en": "How does the reader budget scale with the number of reviewable files?",
+  "positives": [
+   {
+    "file": "src/review-reader-policy.mjs",
+    "start_line": 9,
+    "end_line": 21,
+    "relevance": 2
+   },
+   {
+    "file": "src/review-reader-policy.mjs",
+    "start_line": 29,
+    "end_line": 41,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-027",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "一次性审一大批文件输入塞不下时，系统怎么把它拆成小块继续审？",
+  "query_en": "How does the whole-scope executor split batches that exceed input capacity into smaller ones?",
+  "positives": [
+   {
+    "file": "src/whole-scope-review.mjs",
+    "start_line": 285,
+    "end_line": 322,
+    "relevance": 2
+   },
+   {
+    "file": "src/whole-batch-split.mjs",
+    "start_line": 6,
+    "end_line": 23,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-028",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "整体评审模式下，候选问题的复核能不能和其他文件的主审同时进行？",
+  "query_en": "How does whole-scope review run candidate verification concurrently with primary review through an async queue?",
+  "positives": [
+   {
+    "file": "src/whole-scope-review.mjs",
+    "start_line": 216,
+    "end_line": 235,
+    "relevance": 2
+   },
+   {
+    "file": "src/whole-scope-review.mjs",
+    "start_line": 336,
+    "end_line": 343,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-029",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "有一种只调一次模型、不额外检索的评审模式，它和普通模式主要差在哪？",
+  "query_en": "What constraints define the single-pass review mode that performs exactly one model call with no retrieval or verification?",
+  "positives": [
+   {
+    "file": "src/single-pass-review.mjs",
+    "start_line": 15,
+    "end_line": 70,
+    "relevance": 2
+   },
+   {
+    "file": "src/review-dispatch.mjs",
+    "start_line": 11,
+    "end_line": 18,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-030",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "模型自己声称“这部分审完了”，系统会直接采信吗？还是会继续挑它的缺口？",
+  "query_en": "How is a model's self-declared completion checked so missing declarations or gaps keep the report partial?",
+  "positives": [
+   {
+    "file": "src/single-pass-review.mjs",
+    "start_line": 130,
+    "end_line": 169,
+    "relevance": 2
+   },
+   {
+    "file": "src/report-summary.mjs",
+    "start_line": 57,
+    "end_line": 85,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-031",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "用户提交的业务需求说明会被怎么对待？它会不会被当成评审的额外权限或证据？",
+  "query_en": "How is a user-supplied business requirement validated and treated as an untrusted constraint rather than authority or evidence?",
+  "positives": [
+   {
+    "file": "src/business-requirement.mjs",
+    "start_line": 2,
+    "end_line": 4,
+    "relevance": 2
+   },
+   {
+    "file": "src/review.mjs",
+    "start_line": 161,
+    "end_line": 162,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-032",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "改动达到多少行，评审前才会额外先做一次风险预判？",
+  "query_en": "What change-size thresholds decide whether a dedicated risk planning pass runs before primary review?",
+  "positives": [
+   {
+    "file": "src/risk-plan.mjs",
+    "start_line": 3,
+    "end_line": 13,
+    "relevance": 2
+   },
+   {
+    "file": "src/risk-plan.mjs",
+    "start_line": 16,
+    "end_line": 31,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-034",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "测试文件和它对应的实现文件是怎么被自动配对到一起评审的？",
+  "query_en": "How are test files paired with their implementation files through conservative naming conventions?",
+  "positives": [
+   {
+    "file": "src/file-relations.mjs",
+    "start_line": 11,
+    "end_line": 39,
+    "relevance": 2
+   },
+   {
+    "file": "src/review-groups.mjs",
+    "start_line": 20,
+    "end_line": 33,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-035",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "重构把函数从旧文件挪到新文件、或者旧入口改成委托新实现时，评审怎么识别这种迁移关系？",
+  "query_en": "How does the plugin derive navigation-only migration contracts linking old entries, new entries and callers?",
+  "positives": [
+   {
+    "file": "src/migration-contracts.mjs",
+    "start_line": 120,
+    "end_line": 149,
+    "relevance": 2
+   },
+   {
+    "file": "src/migration-contracts.mjs",
+    "start_line": 13,
+    "end_line": 33,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-036",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "删掉的对外接口，还能追溯出它原来的实现和调用方之间的关系吗？",
+  "query_en": "How are deleted old public export routes reconstructed as lexical navigation candidates?",
+  "positives": [
+   {
+    "file": "src/migration-contracts.mjs",
+    "start_line": 184,
+    "end_line": 234,
+    "relevance": 2
+   },
+   {
+    "file": "src/migration-contracts.mjs",
+    "start_line": 151,
+    "end_line": 153,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-037",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "多轮“评审-修复-再评审”里，同一个老问题是怎么被认出来并跟踪处理决定的？",
+  "query_en": "How are historical findings fingerprinted across review cycles and how are human dispositions recorded?",
+  "positives": [
+   {
+    "file": "src/finding-ledger.mjs",
+    "start_line": 67,
+    "end_line": 119,
+    "relevance": 2
+   },
+   {
+    "file": "src/finding-ledger.mjs",
+    "start_line": 39,
+    "end_line": 59,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-039",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "SVN 文件里那种会自动展开成版本号、日期、作者的关键字，评审时会被当成代码改动吗？",
+  "query_en": "How does the plugin normalize SVN keyword expansions so keyword-only changes are not treated as code defects?",
+  "positives": [
+   {
+    "file": "src/svn.mjs",
+    "start_line": 148,
+    "end_line": 186,
+    "relevance": 2
+   },
+   {
+    "file": "src/svn-keyword-mapping.mjs",
+    "start_line": 48,
+    "end_line": 80,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-040",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "Windows 和 Linux 换行符不一样，评审时会不会被误报成改动？",
+  "query_en": "How are CRLF/LF differences mapped and prevented from being reported as defects?",
+  "positives": [
+   {
+    "file": "src/svn-eol-mapping.mjs",
+    "start_line": 6,
+    "end_line": 24,
+    "relevance": 2
+   },
+   {
+    "file": "src/svn.mjs",
+    "start_line": 173,
+    "end_line": 176,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-041",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "SVN 工作区里有冲突、缺失或被占用文件时，评审会怎么处理这些节点？",
+  "query_en": "How are abnormal SVN working states such as conflicts or missing nodes diagnosed and blocked?",
+  "positives": [
+   {
+    "file": "src/svn-state.mjs",
+    "start_line": 2,
+    "end_line": 16,
+    "relevance": 2
+   },
+   {
+    "file": "src/svn.mjs",
+    "start_line": 105,
+    "end_line": 106,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-043",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "SVN 里的符号链接在评审时会被跟踪、打开它的目标内容吗？",
+  "query_en": "How are SVN special nodes treated as link-record data without ever following the target?",
+  "positives": [
+   {
+    "file": "src/svn-special.mjs",
+    "start_line": 4,
+    "end_line": 14,
+    "relevance": 2
+   },
+   {
+    "file": "src/svn.mjs",
+    "start_line": 150,
+    "end_line": 152,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-045",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "开启自动上下文后，系统怎么顺着改动文件把它依赖的其他文件也带进评审？",
+  "query_en": "How does automatic context capture follow bounded literal dependency chains from changed files?",
+  "positives": [
+   {
+    "file": "src/dependency-chain.mjs",
+    "start_line": 6,
+    "end_line": 44,
+    "relevance": 2
+   },
+   {
+    "file": "src/snapshot.mjs",
+    "start_line": 129,
+    "end_line": 144,
+    "relevance": 1
+   }
+  ]
+ },
+ {
+  "id": "B3-053",
+  "repo": "<workdir>/09-DSH自用插件/upstream/dsh-code-review",
+  "query_zh": "插件开箱即用地自动排除图片、压缩包这类非代码文件，这些默认规则是怎么配置的、用户能改吗？",
+  "query_en": "How are the plugin's volatile configuration defaults such as auto-excluding non-code files declared and wired into the review tools?",
+  "positives": [
+   {
+    "file": "index.mjs",
+    "start_line": 11,
+    "end_line": 16,
+    "relevance": 2
+   },
+   {
+    "file": "index.mjs",
+    "start_line": 48,
+    "end_line": 55,
+    "relevance": 1
+   }
+  ]
+ }
+]

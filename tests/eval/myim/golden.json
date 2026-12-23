@@ -1,0 +1,250 @@
+{
+ "name": "示例项目 深层地图金标题册 v1",
+ "projectId": "mine-6ece7a31af",
+ "notes": "答案来自独立只读调查与真实源码核对；行号只作定位证据，评分按文件+符号。地图变化后题面需要重新人工确认。",
+ "questions": [
+  {
+   "id": "notification-click-route",
+   "prompt": "点新消息通知弹窗后，没有跳到对应会话并定位到那条消息",
+   "expectedNodes": [
+    {
+     "file": "client-qt/qml/app/App.qml",
+     "symbol": "on:activated"
+    },
+    {
+     "file": "client-qt/qml/app/App.qml",
+     "symbol": "navigate"
+    },
+    {
+     "file": "client-qt/qml/windows/MainWindow.qml",
+     "symbol": "openConversationAtSeq"
+    },
+    {
+     "file": "client-qt/qml/panels/ChatView.qml",
+     "symbol": "jumpToAtMeSeq"
+    },
+    {
+     "file": "client-qt/qml/app/App.qml",
+     "symbol": "onPopupRequested"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "on:activated",
+     "to": "jumpToAtMeSeq",
+     "maxDepth": 6
+    },
+    {
+     "from": "onPopupRequested",
+     "to": "navigate",
+     "maxDepth": 3
+    }
+   ],
+   "noise": [
+    "saveDraftUnlessEditing"
+   ]
+  },
+  {
+   "id": "new-message-notify-emit",
+   "prompt": "新消息到达后，是谁发出通知信号 notify 的？",
+   "expectedNodes": [
+    {
+     "file": "client-qt/src/domain/chat_recv.cpp",
+     "symbol": "handleIncomingMessage"
+    },
+    {
+     "file": "client-qt/src/domain/chat_controller.h",
+     "symbol": "notify"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "handleIncomingMessage",
+     "to": "notify",
+     "maxDepth": 2
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "login-success-qml",
+   "prompt": "登录成功后，界面怎么收到通知？",
+   "expectedNodes": [
+    {
+     "file": "client-qt/src/auth/AuthManager.cpp",
+     "symbol": "login"
+    },
+    {
+     "file": "client-qt/src/auth/AuthManager.h",
+     "symbol": "loginSuccess"
+    },
+    {
+     "file": "client-qt/qml/app/App.qml",
+     "symbol": "onLoginSuccess"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "login",
+     "to": "onLoginSuccess",
+     "maxDepth": 4
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "logout-context-call",
+   "prompt": "用户资料拉取完后，调用了哪个 C++ 方法退出登录？",
+   "expectedNodes": [
+    {
+     "file": "client-qt/qml/app/App.qml",
+     "symbol": "onUserInfoFetched"
+    },
+    {
+     "file": "client-qt/src/auth/AuthManager.h",
+     "symbol": "logout"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "onUserInfoFetched",
+     "to": "logout",
+     "maxDepth": 2
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "announcement-detail-route",
+   "prompt": "点开一条公告加载详情时，前端调用了哪个后端接口？",
+   "expectedNodes": [
+    {
+     "file": "client-qt/src/store/AnnouncementStore.cpp",
+     "symbol": "loadDetail"
+    },
+    {
+     "file": "",
+     "symbol": "GET /announcements/:id"
+    },
+    {
+     "file": "server/internal/app/routes_announce_channel.go",
+     "symbol": "registerBusinessRoutes"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "loadDetail",
+     "to": "GET /announcements/:id",
+     "maxDepth": 2,
+     "anyConfidence": true
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "worker-jobs-config",
+   "prompt": "后台并行任务数由哪个配置键决定？",
+   "expectedNodes": [
+    {
+     "file": "",
+     "symbol": "MYIM_WORKER_JOBS"
+    }
+   ],
+   "expectedPaths": [],
+   "noise": []
+  },
+  {
+   "id": "seq-field-shared",
+   "prompt": "消息的 seq 字段在哪些地方被读写？",
+   "expectedNodes": [
+    {
+     "file": "",
+     "symbol": "seq"
+    },
+    {
+     "file": "client-qt/src/domain/message_model.cpp",
+     "symbol": "data"
+    },
+    {
+     "file": "client-qt/src/domain/message_model.cpp",
+     "symbol": "removeById"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "data",
+     "to": "seq",
+     "maxDepth": 1,
+     "anyConfidence": true
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "auth-changed-signal",
+   "prompt": "登录状态变化时，哪个信号会通知界面？由哪些函数发出？",
+   "expectedNodes": [
+    {
+     "file": "client-qt/src/auth/AuthManager.h",
+     "symbol": "authChanged"
+    },
+    {
+     "file": "client-qt/src/auth/AuthManager.cpp",
+     "symbol": "logout"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "logout",
+     "to": "authChanged",
+     "maxDepth": 2
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "go-run-init",
+   "prompt": "服务端启动入口 Run 会初始化哪些缓存/配置？",
+   "expectedNodes": [
+    {
+     "file": "server/internal/app/app.go",
+     "symbol": "Run"
+    },
+    {
+     "file": "server/internal/cache/cache.go",
+     "symbol": "Init"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "Run",
+     "to": "Init",
+     "maxDepth": 2
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "notification-route-target",
+   "prompt": "点通知弹窗后，路由目标是哪一种？",
+   "expectedNodes": [
+    {
+     "file": "",
+     "symbol": "route:conversation"
+    },
+    {
+     "file": "client-qt/qml/app/App.qml",
+     "symbol": "onPopupRequested"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "onPopupRequested",
+     "to": "route:conversation",
+     "maxDepth": 1
+    }
+   ],
+   "noise": []
+  }
+ ]
+}

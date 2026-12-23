@@ -1,0 +1,66 @@
+{
+  "projectId": "fixture-fastapi-ts",
+  "questions": [
+    {
+      "id": "items-list-route",
+      "prompt": "列出条目的页面调用链落到哪个 FastAPI 路由和函数？",
+      "expectedNodes": [
+        {
+          "file": "web/src/api.ts",
+          "symbol": "fetchItems"
+        },
+        {
+          "file": "",
+          "symbol": "GET /api/items"
+        },
+        {
+          "file": "server/main.py",
+          "symbol": "list_items"
+        }
+      ],
+      "expectedPaths": [
+        {
+          "from": "fetchItems",
+          "to": "GET /api/items",
+          "maxDepth": 1,
+          "anyConfidence": true
+        }
+      ],
+      "noise": []
+    },
+    {
+      "id": "load-calls-api",
+      "prompt": "页面加载时调用哪个 api 函数？",
+      "expectedNodes": [
+        {
+          "file": "web/src/api.ts",
+          "symbol": "onLoad"
+        },
+        {
+          "file": "web/src/api.ts",
+          "symbol": "fetchItems"
+        }
+      ],
+      "expectedPaths": [
+        {
+          "from": "onLoad",
+          "to": "fetchItems",
+          "maxDepth": 1
+        }
+      ],
+      "noise": []
+    },
+    {
+      "id": "items-db-config",
+      "prompt": "items 服务读取哪个环境变量配置？",
+      "expectedNodes": [
+        {
+          "file": "",
+          "symbol": "ITEMS_DB"
+        }
+      ],
+      "expectedPaths": [],
+      "noise": []
+    }
+  ]
+}
