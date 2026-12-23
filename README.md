@@ -105,3 +105,12 @@ node tests/eval/myim/score.mjs    # 金标评测（需本机已有对应地图�
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。第三方组件许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## 参与贡献
+
+一个人能做的有限，欢迎一起把它做得更好——公开仓库默认就可以 **fork + Pull Request**，无需申请权限：
+
+- 上手与工程底线：[CONTRIBUTING.md](CONTRIBUTING.md)（环境、测试、必须守住的设计约束）
+- **最有价值的贡献**：在**你自己的项目**上实测后，用 [评测结果模板](../../issues/new?template=evaluation_report.yml) 分享数据——当前中文模型只在单一生产项目验证过，泛化效果未知，「在我项目上没变好」同样宝贵
+- 报 bug / 提功能：[Issues](../../issues)（有模板）；安全问题请按 [SECURITY.md](SECURITY.md) 私下报告
+- 社区规范：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
