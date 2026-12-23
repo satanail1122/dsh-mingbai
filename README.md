@@ -1,0 +1,106 @@
+# 明白（Mingbai）· 你的项目说明书与编程助手记忆
+
+> DeepSeek Harness 插件：给每个项目建一张本地代码地图 + 一份你看得懂的说明书，并让 DSH 编程助手**自动**先用它——你不用提「明白」，也不用教它用什么工具。
+
+明白全程在你本机工作：静态分析、地图、语义索引都存在插件自己的数据目录（`~/.dsh/workspace-wiki-data/`），不上传源码、不写你的项目（唯一例外见「写盘边界」）。
+
+## 它解决什么
+
+普通用户（不是程序员也行）遇到「这个功能为什么不对 / 我想改成什么样」，直接对 DSH 助手说大白话：
+
+1. **自动定位**：助手第一动作就查代码地图（`workspace_wiki_locate`），返回有 `文件:行号` 证据的候选位置、调用上下游和验收清单，而不是先瞎 grep。
+2. **看得懂的说明书**：一键生成 4 篇非程序员向文档（项目速览 / 使用指南 / 改动影响 / 注意事项）+ 原子知识卡片，全部带源码引用，可编辑、可回滚、增量更新时保护人工修订。
+3. **跨会话记忆**：你的目标、术语、笔记会被注入到该项目的所有 DSH 会话，不用每次重讲背景。
+
+## 核心能力
+
+- **深度代码地图**（手动点「开始建立地图」才构建，打开页面不会自动跑）
+  - Tree-sitter 多语言：TS/JS、Python、Go、Java、Rust、C/C++、C#、Dart、Vue + QML 专用适配器
+  - 调用绑定：同文件/同包唯一声明；Go 按 `go.mod` 模块路径 + import 别名解析跨包调用；Qt `Q_OBJECT` 信号 / `Q_PROPERTY` / `Q_INVOKABLE` 与 QML `onXxx` 按唯一性桥接
+  - 字段水闸：查一个字段被谁读、谁写（`workspace_wiki_resources`）
+  - 契约缺口候选：信号没人接、字段只读没写者等 hint（`workspace_wiki_contracts`）
+  - 诚实原则：歧义与未解析保留为「缺口」，不伪装成已解析的边
+- **增量更新**：按内容哈希只重解析变化文件；建图后改了源码会提示「可能过期」，更新仍由你手动触发
+- **本地语义检索**：内置 Semble 中文/英文代码搜索模型（可配置），查询走本地缓存
+- **Agent 工具面**：`workspace_wiki_locate` / `search_code` / `search_nodes` / `neighbors` / `impact` / `resources` / `contracts` / `region` / `related` / `verify_change` / `projects` 等，全部只读
+- **自动接管**：首次建图成功后，插件常驻注入「明白 · 自动使用规则」系统段，并向项目根 `AGENTS.md`（及 agent.md / project.md / 已存在的 CLAUDE.md）写入受管提醒块——块外内容不动，首次修改留 `.mingbai-before-map.bak`。删除项目资料时一并清除。可在设置里关闭（`autoRoute: false` 全局关闭）。
+
+## 安装
+
+要求：DeepSeek Harness ≥ 0.3.0-rc.4，Node.js ≥ 24（使用内置 `node:sqlite`）。
+
+```sh
+git clone https://github.com/satanail1122/dsh-mingbai.git
+```
+
+然后在 DSH 的「插件」页（或让助手用 `plugin_manager`）从本地目录安装：选择 clone 下来的目录即可。安装后左侧导航出现书本图标「明白」。
+
+首次使用：打开「明白」→「添加项目」→ 选一个项目文件夹 →（可选）点「开始建立地图」→ 在「我的项目说明」点生成。之后在 DSH 对话里直接用大白话问该项目的问题。
+
+## 配置（可选）
+
+插件开箱即用，默认配置只有 `autoRoute: true`。需要自定义时，在 profile 层 patch（`~/.dsh/profiles/<你的profile>/cordis.patch.yml`）为目标行补一段 `config`（会整体替换 bundle 默认）：
+
+```yaml
+- id: workspace-wiki
+  config:
+    # 个人文档库根目录（工作文档 / CodeWiki 来源用），默认当前工作区
+    baseDir: /path/to/your/documents
+    autoRoute: true
+    # 静态文档来源（可选）
+    sources:
+      - id: my-docs
+        kind: markdown
+        title: 我的文档
+        paths: [docs]
+    # 预登记项目（可选；UI 里「添加项目」等效）
+    projects:
+      - id: demo
+        title: 示例项目
+        path: projects/demo
+    # 语义模型覆盖（可选；留空用内置默认，UI 里也有下拉可切换）
+    semantic:
+      modelName: /path/to/local/semantic-model
+```
+
+- `markdown` 来源：`paths` 是纳入文章的目录，`assetPaths` 只授权其中的图片作为链接目标。
+- `codewiki` 来源：读取 `CodeWiki.md` 与 `.codewiki/modules/**/*.md`。
+- 项目路径可为绝对路径或相对 `baseDir`；所有内容留在本机。
+
+## 写盘边界
+
+明白对**你的项目目录**只做两件事，且都可一键撤销（「删除明白资料」）：
+
+1. 建图成功后向项目根 `AGENTS.md` / `agent.md` / `project.md` /（已存在的）`CLAUDE.md` 写入一段带标记的受管提醒块——块外内容不动，首次修改前备份 `.mingbai-before-map.bak`；
+2. 只有你在 AI 页面点「导出」时，才写入项目内 `.dsh-workspace-wiki/`。
+
+地图、说明、笔记、语义缓存全部存插件数据目录，不写进仓库。RepoWiki 分析不向目标项目写缓存或报告。
+
+## 数据安全与边界
+
+- 文章、图片和源码只通过同源、需正常 DSH 会话认证的只读路由获取；请求只能引用登记过的 ID，路径解析会校验真实路径与允许根目录。
+- Markdown 关闭原始 HTML；链接/图片来源经允许列表分类；危险协议被阻止；远程图片不自动加载。
+- RepoWiki 只做静态分析：结果不代表运行时行为；未解析调用、低置信度、截断都会在界面明示，没有已确认的边就不画猜测连接。
+- 敏感文件排除依赖路径/文件名规则，不是内容级密钥扫描——不要把密钥写进待分析的源码。
+- AI 生成内容可能出错，均带引用供复核；不提供团队同步、常驻 Git 自动更新、Mermaid/公式渲染。
+
+## 开发与验证
+
+```sh
+pnpm install                      # 仅开发依赖（esbuild / markdown-it / react）
+node scripts/build-client.mjs     # 重建 client.js（已提交产物）
+node --test tests/*.test.mjs      # 全量测试（122 项）
+node tests/eval/myim/score.mjs    # 金标评测（需本机已有对应地图数据，否则跳过）
+```
+
+主要目录：
+
+- `index.js`、`lib/`：Host 插件、内容索引、认证 API、RepoWiki 分析、深度地图、语义检索、Agent 工具
+- `src/client/`、`client.js`：React 源码与单文件构建产物
+- `vendor/project-compass/`：固定版本的 MIT 静态分析核心（见 `THIRD_PARTY_NOTICES.md`）
+- `vendor/tree-sitter/`：Tree-sitter 运行时与语法 WASM
+- `tests/`：自动测试与评测题册；`docs/`：设计与评测记录
+
+## 许可
+
+MIT，见 [LICENSE](LICENSE)。第三方组件许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

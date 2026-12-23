@@ -1,0 +1,493 @@
+{
+  "date": "2026-12-22",
+  "title": "任务级 12 题 × 2 组重跑（4 并发上限，deepseek-v4.1-flash-1214）",
+  "taskModel": "aliyun/deepseek-v4.1-flash-1214",
+  "setup": {
+    "note": "12 道 hard.json 题（4 新难题 + 8 现有）；每组 3 批 × 4 并发，批次全部完成后才开下一批；提示词仅项目路径 + 用户大白话问题 + 只读护栏，不含工具名/搜索暗示。",
+    "arms": {
+      "mingbai": "workspace-wiki 启用、dsh-semble 启用（当前实际状态）；实测 system/message 均带【明白·自动使用规则｜全局】",
+      "semble": "workspace-wiki 禁用、dsh-semble 启用"
+    },
+    "model": "aliyun/deepseek-v4.1-flash-1214（父路由继承）",
+    "batches": 6,
+    "totalRuns": 24,
+    "failedRuns": 0
+  },
+  "runs": {
+    "01": {
+      "goldenId": "server-switch-old-token",
+      "note": "两者都命中 main.cpp 的 serverAddressApplied 回调、AuthManager.cpp forceLogout；都指出手改 server.json 绕闸门的边界（M 额外指出 serverUrl 可写属性、旧 token 未在旧服吊销）",
+      "mingbai": {
+        "session": "5019f229",
+        "firstTool": "workspace_wiki_locate",
+        "wikiCalls": 4,
+        "toolCount": 42,
+        "usage": {
+          "inputTokens": 74521,
+          "outputTokens": 15254,
+          "cacheReadTokens": 1914048,
+          "totalTokens": 2003823
+        },
+        "wallSec": 109.1,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": true
+      },
+      "semble": {
+        "session": "29a1d3b1",
+        "firstTool": "bash",
+        "wikiCalls": 0,
+        "toolCount": 37,
+        "usage": {
+          "inputTokens": 104644,
+          "outputTokens": 13861,
+          "cacheReadTokens": 2529792,
+          "totalTokens": 2648297
+        },
+        "wallSec": 99.0,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": false
+      }
+    },
+    "02": {
+      "goldenId": "older-history-load-failed",
+      "note": "两者都命中 fetchHistory → olderLoadFailed → onOlderLoadFailed → retryOlder（S 未写 onOlderLoadFailed 名称但引到对应行）",
+      "mingbai": {
+        "session": "f9f0b0f3",
+        "firstTool": "workspace_wiki_locate",
+        "wikiCalls": 2,
+        "toolCount": 21,
+        "usage": {
+          "inputTokens": 41830,
+          "outputTokens": 8148,
+          "cacheReadTokens": 1594240,
+          "totalTokens": 1644218
+        },
+        "wallSec": 57.3,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": true
+      },
+      "semble": {
+        "session": "8ab3af46",
+        "firstTool": "bash",
+        "wikiCalls": 0,
+        "toolCount": 21,
+        "usage": {
+          "inputTokens": 50491,
+          "outputTokens": 7901,
+          "cacheReadTokens": 1695424,
+          "totalTokens": 1753816
+        },
+        "wallSec": 56.0,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": false
+      }
+    },
+    "03": {
+      "goldenId": "quit-group-system-message-order",
+      "note": "两者都命中 QuitGroup、HandleSystemEvent、系统消息通道；S 额外引 broadcastSystemMsg",
+      "mingbai": {
+        "session": "9ca2a192",
+        "firstTool": "workspace_wiki_locate",
+        "wikiCalls": 1,
+        "toolCount": 12,
+        "usage": {
+          "inputTokens": 129942,
+          "outputTokens": 3693,
+          "totalTokens": 710915,
+          "cacheReadTokens": 577280
+        },
+        "wallSec": 27.5,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": true
+      },
+      "semble": {
+        "session": "9a444948",
+        "firstTool": "bash",
+        "wikiCalls": 0,
+        "toolCount": 24,
+        "usage": {
+          "inputTokens": 44002,
+          "outputTokens": 9148,
+          "cacheReadTokens": 1700928,
+          "totalTokens": 1754078
+        },
+        "wallSec": 70.3,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": false
+      }
+    },
+    "04": {
+      "goldenId": "download-atomic-save",
+      "note": "两者都命中 streamDownload；S 还点名 downloadPath",
+      "mingbai": {
+        "session": "6bf031f3",
+        "firstTool": "workspace_wiki_locate",
+        "wikiCalls": 1,
+        "toolCount": 22,
+        "usage": {
+          "inputTokens": 24556,
+          "outputTokens": 6465,
+          "cacheReadTokens": 1552704,
+          "totalTokens": 1583725
+        },
+        "wallSec": 177.6,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": true
+      },
+      "semble": {
+        "session": "f033cb15",
+        "firstTool": "bash",
+        "wikiCalls": 0,
+        "toolCount": 18,
+        "usage": {
+          "inputTokens": 43826,
+          "outputTokens": 6302,
+          "cacheReadTokens": 1203904,
+          "totalTokens": 1254032
+        },
+        "wallSec": 45.2,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": false
+      }
+    },
+    "05": {
+      "goldenId": "notification-click-route",
+      "note": "两者都命中 App.qml 通知回调 / openConversationAtSeq / jumpToAtMeSeq；S 提及 onPopupRequested；M 额外讲 qml 弹窗详情 param 与重排",
+      "mingbai": {
+        "session": "99fd7470",
+        "firstTool": "workspace_wiki_locate",
+        "wikiCalls": 1,
+        "toolCount": 21,
+        "usage": {
+          "inputTokens": 39933,
+          "outputTokens": 6038,
+          "cacheReadTokens": 2684160,
+          "totalTokens": 2730131
+        },
+        "wallSec": 120.8,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": true
+      },
+      "semble": {
+        "session": "32660961",
+        "firstTool": "bash",
+        "wikiCalls": 0,
+        "toolCount": 37,
+        "usage": {
+          "inputTokens": 57636,
+          "outputTokens": 12537,
+          "cacheReadTokens": 4987584,
+          "totalTokens": 5057757
+        },
+        "wallSec": 171.8,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": false
+      }
+    },
+    "06": {
+      "goldenId": "seq-field-shared",
+      "note": "按位置都覆盖：M 引 message_model.cpp:28（data 函数内 SeqRole）与 :239（removeById 内清理 m_seqSet），未写函数名；S 点名 removeById 并引相同区域。严格按符号名 M 不计此格。",
+      "mingbai": {
+        "session": "78cbc0eb",
+        "firstTool": "workspace_wiki_locate",
+        "wikiCalls": 2,
+        "toolCount": 38,
+        "usage": {
+          "inputTokens": 112737,
+          "outputTokens": 22985,
+          "cacheReadTokens": 4922560,
+          "totalTokens": 5058282
+        },
+        "wallSec": 151.0,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": true
+      },
+      "semble": {
+        "session": "332e9483",
+        "firstTool": "bash",
+        "wikiCalls": 0,
+        "toolCount": 72,
+        "usage": {
+          "inputTokens": 125389,
+          "outputTokens": 25590,
+          "cacheReadTokens": 4359232,
+          "totalTokens": 4510211
+        },
+        "wallSec": 165.0,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": false
+      }
+    },
+    "07": {
+      "goldenId": "go-run-init",
+      "note": "两者都命中 Run + cache.Init，并列出全部 7 张缓存 map、配置中心与调度任务",
+      "mingbai": {
+        "session": "31fbbe91",
+        "firstTool": "workspace_wiki_locate",
+        "wikiCalls": 2,
+        "toolCount": 32,
+        "usage": {
+          "inputTokens": 66562,
+          "outputTokens": 9916,
+          "cacheReadTokens": 1717952,
+          "totalTokens": 1794430
+        },
+        "wallSec": 69.9,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": true
+      },
+      "semble": {
+        "session": "7b717910",
+        "firstTool": "bash",
+        "wikiCalls": 0,
+        "toolCount": 50,
+        "usage": {
+          "inputTokens": 82277,
+          "outputTokens": 18585,
+          "cacheReadTokens": 5630784,
+          "totalTokens": 5731646
+        },
+        "wallSec": 198.9,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": false
+      }
+    },
+    "08": {
+      "goldenId": "auth-changed-signal",
+      "note": "两者都命中 authChanged + logout 等发出函数；S 也列出 12 处",
+      "mingbai": {
+        "session": "2862efcc",
+        "firstTool": "workspace_wiki_locate",
+        "wikiCalls": 4,
+        "toolCount": 14,
+        "usage": {
+          "inputTokens": 42273,
+          "outputTokens": 4822,
+          "cacheReadTokens": 722496,
+          "totalTokens": 769591
+        },
+        "wallSec": 43.9,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": true
+      },
+      "semble": {
+        "session": "793584b3",
+        "firstTool": "bash",
+        "wikiCalls": 0,
+        "toolCount": 21,
+        "usage": {
+          "inputTokens": 35502,
+          "outputTokens": 6483,
+          "cacheReadTokens": 1045184,
+          "totalTokens": 1087169
+        },
+        "wallSec": 42.7,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": false
+      }
+    },
+    "09": {
+      "goldenId": "announcement-detail-route",
+      "note": "两者都命中 AnnouncementStore loadDetail 与 GET /api/announcements/:id（并指出同时发 markRead）",
+      "mingbai": {
+        "session": "2ee4edcd",
+        "firstTool": "workspace_wiki_locate",
+        "wikiCalls": 1,
+        "toolCount": 14,
+        "usage": {
+          "inputTokens": 29552,
+          "outputTokens": 2222,
+          "cacheReadTokens": 799808,
+          "totalTokens": 831582
+        },
+        "wallSec": 25.8,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": true
+      },
+      "semble": {
+        "session": "504be813",
+        "firstTool": "bash",
+        "wikiCalls": 0,
+        "toolCount": 13,
+        "usage": {
+          "inputTokens": 17262,
+          "outputTokens": 2412,
+          "cacheReadTokens": 970880,
+          "totalTokens": 990554
+        },
+        "wallSec": 27.6,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": false
+      }
+    },
+    "10": {
+      "goldenId": "login-success-qml",
+      "note": "两者都命中 login → loginSuccess → onLoginSuccess 链，并区分 restoreSession 分支",
+      "mingbai": {
+        "session": "7ac8e331",
+        "firstTool": "workspace_wiki_locate",
+        "wikiCalls": 1,
+        "toolCount": 23,
+        "usage": {
+          "inputTokens": 48077,
+          "outputTokens": 7607,
+          "cacheReadTokens": 1518848,
+          "totalTokens": 1574532
+        },
+        "wallSec": 63.7,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": true
+      },
+      "semble": {
+        "session": "fbd56b01",
+        "firstTool": "bash",
+        "wikiCalls": 0,
+        "toolCount": 44,
+        "usage": {
+          "inputTokens": 102340,
+          "outputTokens": 16848,
+          "cacheReadTokens": 3276992,
+          "totalTokens": 3396180
+        },
+        "wallSec": 111.1,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": false
+      }
+    },
+    "11": {
+      "goldenId": "logout-context-call",
+      "note": "两者都命中 onUserInfoFetched → AuthManager::logout；区分 forceLogout",
+      "mingbai": {
+        "session": "b4a14c3e",
+        "firstTool": "workspace_wiki_locate",
+        "wikiCalls": 1,
+        "toolCount": 7,
+        "usage": {
+          "inputTokens": 21145,
+          "outputTokens": 2048,
+          "cacheReadTokens": 551040,
+          "totalTokens": 574233
+        },
+        "wallSec": 22.0,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": true
+      },
+      "semble": {
+        "session": "cd174363",
+        "firstTool": "bash",
+        "wikiCalls": 0,
+        "toolCount": 13,
+        "usage": {
+          "inputTokens": 33604,
+          "outputTokens": 3118,
+          "cacheReadTokens": 936000,
+          "totalTokens": 972722
+        },
+        "wallSec": 22.5,
+        "top3Hit": 1,
+        "mainScore": 2,
+        "systemHasAutoRoute": false
+      }
+    },
+    "12": {
+      "goldenId": "worker-jobs-config",
+      "note": "两者都答 ws.dispatch_shards 未接线、实际 hub.go 常量 16；均未提名金标 MYIM_WORKER_JOBS（测试工装变量）。金标题面歧义，双方都计 1 分主因、Top3 不计。",
+      "mingbai": {
+        "session": "7e07bc91",
+        "firstTool": "workspace_wiki_locate",
+        "wikiCalls": 7,
+        "toolCount": 73,
+        "usage": {
+          "inputTokens": 150390,
+          "outputTokens": 21746,
+          "cacheReadTokens": 11121472,
+          "totalTokens": 11293608
+        },
+        "wallSec": 396.4,
+        "top3Hit": 0,
+        "mainScore": 1,
+        "systemHasAutoRoute": true
+      },
+      "semble": {
+        "session": "7bbbbf0a",
+        "firstTool": "bash",
+        "wikiCalls": 0,
+        "toolCount": 48,
+        "usage": {
+          "inputTokens": 158632,
+          "outputTokens": 10866,
+          "cacheReadTokens": 3593920,
+          "totalTokens": 3763418
+        },
+        "wallSec": 140.9,
+        "top3Hit": 0,
+        "mainScore": 1,
+        "systemHasAutoRoute": false
+      }
+    }
+  },
+  "summary": {
+    "mingbai": {
+      "top3Hits": 11,
+      "mainScoreSum": 23,
+      "toolCalls": 319,
+      "totalTokens": 30569070,
+      "inputTokens": 781518,
+      "outputTokens": 110944,
+      "cacheReadTokens": 29676608,
+      "wallSec": 1265.0,
+      "medianTokens": 1613971,
+      "medianTools": 21.5,
+      "medianWallSec": 66.8
+    },
+    "semble": {
+      "top3Hits": 11,
+      "mainScoreSum": 23,
+      "toolCalls": 398,
+      "totalTokens": 32919880,
+      "inputTokens": 855605,
+      "outputTokens": 133651,
+      "cacheReadTokens": 31930624,
+      "wallSec": 1151.0,
+      "medianTokens": 2201187,
+      "medianTools": 30.5,
+      "medianWallSec": 84.7
+    },
+    "deltaPct": {
+      "totalTokens": -7.1,
+      "inputTokens": -8.7,
+      "outputTokens": -17.0,
+      "toolCalls": -19.8,
+      "wallSec": 9.9,
+      "medianTokens": -26.7,
+      "medianWallSec": -21.1
+    }
+  },
+  "verdict": {
+    "accuracy": "打平：Top3 11/12、主因 23/24、编造 0、需追问 0（严格按符号名计 M 06 未点名，M 10/12）",
+    "mingbaiAuto": "12/12 首个实质工具=workspace_wiki_locate，system/message 均有新 auto-route 段",
+    "sembleActualUse": "12 个会话均未加载 semble 技能/未用其 MCP 搜索（仅 1 个用了 1 次 semble_search）；首个工具全为 bash"
+  },
+  "recommendation": "可以卸载/停用 dsh-semble：准确性打平，明白在总 token −7.1%、工具调用 −19.8%、中位 token −26.7%、中位耗时 −21.1%；但优势不大（总耗时受 2 个题外离群影响 +9.9%），保留它也无大害。若只留一个，留明白。"
+}

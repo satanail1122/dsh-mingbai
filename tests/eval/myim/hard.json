@@ -1,0 +1,286 @@
+{
+ "name": "示例项目 深层地图金标题册 v2（更难：跨层时序/信号契约/事务顺序/异常路径）",
+ "projectId": "mine-6ece7a31af",
+ "notes": "4 道新题来自真实修复 commit（e4eefd7e / 7acfbaad / 0bea7f97 / 7b1f96f9），期望节点已对照当前 HEAD 源码与地图核实；行号只作定位证据，评分按文件+符号。",
+ "questions": [
+  {
+   "id": "server-switch-old-token",
+   "prompt": "我在设置里把服务器地址切到另一台服务器。之前登录拿到的旧 token 会不会被发到新地址？代码里是在哪一步把旧会话断掉的？",
+   "expectedNodes": [
+    {
+     "file": "client-qt/src/main.cpp",
+     "symbol": "main"
+    },
+    {
+     "file": "client-qt/src/auth/AuthManager.h",
+     "symbol": "forceLogout"
+    },
+    {
+     "file": "client-qt/src/auth/AuthManager.cpp",
+     "symbol": "forceLogout"
+    },
+    {
+     "file": "client-qt/src/config/app_config.h",
+     "symbol": "serverAddressApplied"
+    }
+   ]
+  },
+  {
+   "id": "older-history-load-failed",
+   "prompt": "往上翻聊天记录加载更早的消息，网络失败的时候界面却显示“没有更多消息了”，也没有重试入口。是哪段代码把失败当成到尾了？",
+   "expectedNodes": [
+    {
+     "file": "client-qt/src/domain/chat_conv.cpp",
+     "symbol": "fetchHistory"
+    },
+    {
+     "file": "client-qt/src/domain/chat_controller.h",
+     "symbol": "olderLoadFailed"
+    },
+    {
+     "file": "client-qt/qml/panels/MessageListView.qml",
+     "symbol": "onOlderLoadFailed"
+    },
+    {
+     "file": "client-qt/qml/panels/MessageListView.qml",
+     "symbol": "retryOlder"
+    }
+   ]
+  },
+  {
+   "id": "quit-group-system-message-order",
+   "prompt": "有人退群的时候，为什么群里可能已经出现“某人已退群”的系统消息，但退群操作本身其实没成功？代码里应该先做什么、后做什么？",
+   "expectedNodes": [
+    {
+     "file": "server/internal/app/routes_conversation.go",
+     "symbol": "sendGroupSystemMsgInternal"
+    },
+    {
+     "file": "server/internal/app/routes_conversation.go",
+     "symbol": "broadcastSystemMsg"
+    },
+    {
+     "file": "server/internal/domain/im/service.go",
+     "symbol": "HandleSystemEvent"
+    },
+    {
+     "file": "server/internal/domain/conversation/service.go",
+     "symbol": "QuitGroup"
+    }
+   ]
+  },
+  {
+   "id": "download-atomic-save",
+   "prompt": "下载群文件的时候如果只写了一半或者中途断掉，为什么以前会被当成下载成功，甚至把旧文件弄坏？现在改成临时文件加原子提交之后，关键看哪个函数？",
+   "expectedNodes": [
+    {
+     "file": "client-qt/src/store/FileStore.cpp",
+     "symbol": "streamDownload"
+    },
+    {
+     "file": "client-qt/src/store/FileStore.cpp",
+     "symbol": "downloadPath"
+    }
+   ]
+  },
+  {
+   "id": "notification-click-route",
+   "prompt": "点新消息通知弹窗后，没有跳到对应会话并定位到那条消息",
+   "expectedNodes": [
+    {
+     "file": "client-qt/qml/app/App.qml",
+     "symbol": "on:activated"
+    },
+    {
+     "file": "client-qt/qml/app/App.qml",
+     "symbol": "navigate"
+    },
+    {
+     "file": "client-qt/qml/windows/MainWindow.qml",
+     "symbol": "openConversationAtSeq"
+    },
+    {
+     "file": "client-qt/qml/panels/ChatView.qml",
+     "symbol": "jumpToAtMeSeq"
+    },
+    {
+     "file": "client-qt/qml/app/App.qml",
+     "symbol": "onPopupRequested"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "on:activated",
+     "to": "jumpToAtMeSeq",
+     "maxDepth": 6
+    },
+    {
+     "from": "onPopupRequested",
+     "to": "navigate",
+     "maxDepth": 3
+    }
+   ],
+   "noise": [
+    "saveDraftUnlessEditing"
+   ]
+  },
+  {
+   "id": "seq-field-shared",
+   "prompt": "消息的 seq 字段在哪些地方被读写？",
+   "expectedNodes": [
+    {
+     "file": "",
+     "symbol": "seq"
+    },
+    {
+     "file": "client-qt/src/domain/message_model.cpp",
+     "symbol": "data"
+    },
+    {
+     "file": "client-qt/src/domain/message_model.cpp",
+     "symbol": "removeById"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "data",
+     "to": "seq",
+     "maxDepth": 1,
+     "anyConfidence": true
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "go-run-init",
+   "prompt": "服务端启动入口 Run 会初始化哪些缓存/配置？",
+   "expectedNodes": [
+    {
+     "file": "server/internal/app/app.go",
+     "symbol": "Run"
+    },
+    {
+     "file": "server/internal/cache/cache.go",
+     "symbol": "Init"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "Run",
+     "to": "Init",
+     "maxDepth": 2
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "auth-changed-signal",
+   "prompt": "登录状态变化时，哪个信号会通知界面？由哪些函数发出？",
+   "expectedNodes": [
+    {
+     "file": "client-qt/src/auth/AuthManager.h",
+     "symbol": "authChanged"
+    },
+    {
+     "file": "client-qt/src/auth/AuthManager.cpp",
+     "symbol": "logout"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "logout",
+     "to": "authChanged",
+     "maxDepth": 2
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "announcement-detail-route",
+   "prompt": "点开一条公告加载详情时，前端调用了哪个后端接口？",
+   "expectedNodes": [
+    {
+     "file": "client-qt/src/store/AnnouncementStore.cpp",
+     "symbol": "loadDetail"
+    },
+    {
+     "file": "",
+     "symbol": "GET /announcements/:id"
+    },
+    {
+     "file": "server/internal/app/routes_announce_channel.go",
+     "symbol": "registerBusinessRoutes"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "loadDetail",
+     "to": "GET /announcements/:id",
+     "maxDepth": 2,
+     "anyConfidence": true
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "login-success-qml",
+   "prompt": "登录成功后，界面怎么收到通知？",
+   "expectedNodes": [
+    {
+     "file": "client-qt/src/auth/AuthManager.cpp",
+     "symbol": "login"
+    },
+    {
+     "file": "client-qt/src/auth/AuthManager.h",
+     "symbol": "loginSuccess"
+    },
+    {
+     "file": "client-qt/qml/app/App.qml",
+     "symbol": "onLoginSuccess"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "login",
+     "to": "onLoginSuccess",
+     "maxDepth": 4
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "logout-context-call",
+   "prompt": "用户资料拉取完后，调用了哪个 C++ 方法退出登录？",
+   "expectedNodes": [
+    {
+     "file": "client-qt/qml/app/App.qml",
+     "symbol": "onUserInfoFetched"
+    },
+    {
+     "file": "client-qt/src/auth/AuthManager.h",
+     "symbol": "logout"
+    }
+   ],
+   "expectedPaths": [
+    {
+     "from": "onUserInfoFetched",
+     "to": "logout",
+     "maxDepth": 2
+    }
+   ],
+   "noise": []
+  },
+  {
+   "id": "worker-jobs-config",
+   "prompt": "后台并行任务数由哪个配置键决定？",
+   "expectedNodes": [
+    {
+     "file": "",
+     "symbol": "MYIM_WORKER_JOBS"
+    }
+   ],
+   "expectedPaths": [],
+   "noise": []
+  }
+ ]
+}

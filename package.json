@@ -1,0 +1,64 @@
+{
+  "name": "dsh-mingbai",
+  "version": "1.0.0",
+  "description": "明白：个人项目说明书、知识卡片与编程助手记忆，用大白话把需求交给编程助手。",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/satanail1122/dsh-mingbai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/satanail1122/dsh-mingbai/issues"
+  },
+  "homepage": "https://github.com/satanail1122/dsh-mingbai#readme",
+  "engines": {
+    "node": ">=24"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "code-map",
+    "repo-wiki",
+    "mingbai"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "vendor",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "markdown-it": "^14.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

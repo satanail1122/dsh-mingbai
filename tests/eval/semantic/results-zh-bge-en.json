@@ -1,0 +1,23 @@
+{
+  "dataset": "dataset-b",
+  "label": "zh-bge",
+  "modelName": "<models>/distill/models/semble-zh-bge-16M-int8",
+  "cache": "<models>/data/semble-index-semble-zh-bge",
+  "languages": {
+    "en": {
+      "n": 110,
+      "errors": 0,
+      "metrics": {
+        "ndcg10_graded": 0.4523,
+        "ndcg10_binary": 0.2634,
+        "mrr_graded": 0.5421,
+        "recall10_graded": 0.5447,
+        "file_mrr": 0.7215,
+        "file_hit5": 0.9091
+      },
+      "sec": 18.1
+    }
+  },
+  "startedAt": "2026-12-20T09:23:05.281Z",
+  "finishedAt": "2026-12-20T09:23:23.391Z"
+}

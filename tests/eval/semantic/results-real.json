@@ -1,0 +1,3242 @@
+{
+  "generatedAt": "2026-12-22T07:25:12.948Z",
+  "note": "模型为本地/远程 Semble 嵌入模型；dataset-b 指标为 chunk 级 graded nDCG@10；示例项目 指标为 file/symbol 命中。raw=仅 Semble 排序，map=叠加明白 rankSemanticHits（中文）。",
+  "workers": 4,
+  "configs": {
+    "blink-code": {
+      "modelName": "minishlab/blink-code-16M-int8",
+      "cacheDir": "<dsh-home>/workspace-wiki-data/ab-semble-cache/blink-code-16M-int8-5bd8b946",
+      "datasetB": {
+        "zh": {
+          "n": 110,
+          "errors": 0,
+          "sec": 13.6,
+          "raw": {
+            "metrics": {
+              "ndcg10_graded": 0.1236,
+              "ndcg10_binary": 0.0673,
+              "mrr_graded": 0.0766,
+              "recall10_graded": 0.2879,
+              "file_mrr": 0.2313,
+              "file_hit5": 0.4455
+            },
+            "latencyMs": {
+              "median": 476,
+              "p90": 543,
+              "cold": 477
+            }
+          },
+          "map": {
+            "metrics": {
+              "ndcg10_graded": 0.1459,
+              "ndcg10_binary": 0.0793,
+              "mrr_graded": 0.106,
+              "recall10_graded": 0.3061,
+              "file_mrr": 0.2457,
+              "file_hit5": 0.4364
+            }
+          }
+        },
+        "en": {
+          "n": 110,
+          "errors": 0,
+          "sec": 13.4,
+          "raw": {
+            "metrics": {
+              "ndcg10_graded": 0.4902,
+              "ndcg10_binary": 0.279,
+              "mrr_graded": 0.5621,
+              "recall10_graded": 0.6061,
+              "file_mrr": 0.7613,
+              "file_hit5": 0.9364
+            },
+            "latencyMs": {
+              "median": 479,
+              "p90": 503,
+              "cold": 495
+            }
+          }
+        }
+      },
+      "myim": {
+        "n": 10,
+        "errors": 0,
+        "sec": 12.5,
+        "raw": {
+          "metrics": {
+            "fileHit1": 0,
+            "fileHit3": 0.1,
+            "fileHit5": 0.3,
+            "fileHit10": 0.5,
+            "nodeHit1": 0,
+            "nodeHit3": 0,
+            "nodeHit5": 0,
+            "nodeHit10": 0.1,
+            "nodeMRR": 0.0111,
+            "nodeRecall10": 0.05
+          },
+          "latencyMs": {
+            "median": 1163,
+            "p90": 10840,
+            "cold": 10299
+          }
+        },
+        "map": {
+          "metrics": {
+            "fileHit1": 0,
+            "fileHit3": 0.4,
+            "fileHit5": 0.5,
+            "fileHit10": 0.5,
+            "nodeHit1": 0,
+            "nodeHit3": 0,
+            "nodeHit5": 0.1,
+            "nodeHit10": 0.1,
+            "nodeMRR": 0.025,
+            "nodeRecall10": 0.05
+          }
+        },
+        "perQuestion": [
+          {
+            "id": "login-success-qml",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "notification-click-route",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "logout-context-call",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "new-message-notify-emit",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "announcement-detail-route",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "worker-jobs-config",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "auth-changed-signal",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "seq-field-shared",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "go-run-init",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 1,
+              "nodeMRR": 0.1111111111111111,
+              "nodeRecall10": 0.5
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 1,
+              "nodeHit10": 1,
+              "nodeMRR": 0.25,
+              "nodeRecall10": 0.5
+            }
+          },
+          {
+            "id": "notification-route-target",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          }
+        ],
+        "hitsForJudge": {
+          "login-success-qml": {
+            "query": "登录成功后，界面怎么收到通知？",
+            "raw": [
+              {
+                "file": "scripts/run-all-tests.sh",
+                "startLine": 48,
+                "endLine": 53,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-notify-seed.py",
+                "startLine": 2,
+                "endLine": 37,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r249-batch68-20261130/teeth-r5-ruleblock-proof.py",
+                "startLine": 2,
+                "endLine": 39,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/panels/ChatView.qml",
+                "startLine": 376,
+                "endLine": 393,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 1880,
+                "endLine": 1887,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/qml/panels/ChatView.qml",
+                "startLine": 376,
+                "endLine": 393,
+                "rankScore": 0.03882352941176471
+              },
+              {
+                "file": "client-qt/src/domain/chat_controller.h",
+                "startLine": 232,
+                "endLine": 239,
+                "rankScore": 0.032499999999999994
+              },
+              {
+                "file": "scripts/run-all-tests.sh",
+                "startLine": 48,
+                "endLine": 53,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-notify-seed.py",
+                "startLine": 2,
+                "endLine": 37,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r249-batch68-20261130/teeth-r5-ruleblock-proof.py",
+                "startLine": 2,
+                "endLine": 39,
+                "rankScore": 0.030303030303030304
+              }
+            ]
+          },
+          "notification-click-route": {
+            "query": "点新消息通知弹窗后，没有跳到对应会话并定位到那条消息",
+            "raw": [
+              {
+                "file": "server/internal/domain/im/forward.go",
+                "startLine": 48,
+                "endLine": 56,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/panels/ChatView.qml",
+                "startLine": 1101,
+                "endLine": 1118,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 2215,
+                "endLine": 2219,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-measure.py",
+                "startLine": 479,
+                "endLine": 496,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/domain/chat_controller.h",
+                "startLine": 346,
+                "endLine": 349,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/qml/components/MessageDelegate.qml",
+                "startLine": 849,
+                "endLine": 866,
+                "rankScore": 0.03666666666666667
+              },
+              {
+                "file": "client-qt/qml/panels/ChatView.qml",
+                "startLine": 1101,
+                "endLine": 1118,
+                "rankScore": 0.0365625
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-measure.py",
+                "startLine": 479,
+                "endLine": 496,
+                "rankScore": 0.03441176470588235
+              },
+              {
+                "file": "client-qt/src/domain/chat_controller.h",
+                "startLine": 346,
+                "endLine": 349,
+                "rankScore": 0.033428571428571426
+              },
+              {
+                "file": "server/internal/domain/im/forward.go",
+                "startLine": 48,
+                "endLine": 56,
+                "rankScore": 0.03225806451612903
+              }
+            ]
+          },
+          "logout-context-call": {
+            "query": "用户资料拉取完后，调用了哪个 C++ 方法退出登录？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 1840,
+                "endLine": 1840,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-matrix-frame-map.py",
+                "startLine": 3,
+                "endLine": 14,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 1796,
+                "endLine": 1819,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 1123,
+                "endLine": 1131,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 801,
+                "endLine": 817,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 1796,
+                "endLine": 1819,
+                "rankScore": 0.04
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 801,
+                "endLine": 817,
+                "rankScore": 0.037714285714285714
+              },
+              {
+                "file": "client-qt/qml/theme/ToastService.qml",
+                "startLine": 1,
+                "endLine": 20,
+                "rankScore": 0.03342105263157895
+              },
+              {
+                "file": "client-qt/src/auth/AuthManager.cpp",
+                "startLine": 83,
+                "endLine": 94,
+                "rankScore": 0.032499999999999994
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 1840,
+                "endLine": 1840,
+                "rankScore": 0.03225806451612903
+              }
+            ]
+          },
+          "new-message-notify-emit": {
+            "query": "新消息到达后，是谁发出通知信号 notify 的？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-notify-seed.py",
+                "startLine": 2,
+                "endLine": 37,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/store/NotifyStore.cpp",
+                "startLine": 46,
+                "endLine": 61,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/main.cpp",
+                "startLine": 187,
+                "endLine": 200,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 2164,
+                "endLine": 2168,
+                "snippet": ""
+              },
+              {
+                "file": "server/internal/app/routes_dist_file.go",
+                "startLine": 76,
+                "endLine": 80,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/src/store/NotifyStore.cpp",
+                "startLine": 46,
+                "endLine": 61,
+                "rankScore": 0.0365625
+              },
+              {
+                "file": "client-qt/src/main.cpp",
+                "startLine": 187,
+                "endLine": 200,
+                "rankScore": 0.035454545454545454
+              },
+              {
+                "file": "server/internal/domain/im/service.go",
+                "startLine": 394,
+                "endLine": 402,
+                "rankScore": 0.032499999999999994
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-notify-seed.py",
+                "startLine": 2,
+                "endLine": 37,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "server/cmd/loadtest/client.go",
+                "startLine": 236,
+                "endLine": 251,
+                "rankScore": 0.031621621621621625
+              }
+            ]
+          },
+          "announcement-detail-route": {
+            "query": "点开一条公告加载详情时，前端调用了哪个后端接口？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-edit-seed.py",
+                "startLine": 2,
+                "endLine": 36,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-status-seed.py",
+                "startLine": 2,
+                "endLine": 33,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 3280,
+                "endLine": 3287,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 1840,
+                "endLine": 1840,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/target/gui-14-run.sh",
+                "startLine": 1,
+                "endLine": 10,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-edit-seed.py",
+                "startLine": 2,
+                "endLine": 36,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-status-seed.py",
+                "startLine": 2,
+                "endLine": 33,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 3280,
+                "endLine": 3287,
+                "rankScore": 0.030303030303030304
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 1840,
+                "endLine": 1840,
+                "rankScore": 0.029411764705882353
+              },
+              {
+                "file": "scripts/target/gui-14-run.sh",
+                "startLine": 1,
+                "endLine": 10,
+                "rankScore": 0.02857142857142857
+              }
+            ]
+          },
+          "worker-jobs-config": {
+            "query": "后台并行任务数由哪个配置键决定？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-t348-teeth.sh",
+                "startLine": 6,
+                "endLine": 11,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 3972,
+                "endLine": 3978,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 2048,
+                "endLine": 2048,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-ledger.py",
+                "startLine": 649,
+                "endLine": 652,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-station-tally.py",
+                "startLine": 2,
+                "endLine": 21,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-t348-teeth.sh",
+                "startLine": 6,
+                "endLine": 11,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 3972,
+                "endLine": 3978,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 2048,
+                "endLine": 2048,
+                "rankScore": 0.030303030303030304
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-ledger.py",
+                "startLine": 649,
+                "endLine": 652,
+                "rankScore": 0.029411764705882353
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-station-tally.py",
+                "startLine": 2,
+                "endLine": 21,
+                "rankScore": 0.02857142857142857
+              }
+            ]
+          },
+          "auth-changed-signal": {
+            "query": "登录状态变化时，哪个信号会通知界面？由哪些函数发出？",
+            "raw": [
+              {
+                "file": "scripts/vm/mut/gmut25-notify-todo-dims.sh",
+                "startLine": 1,
+                "endLine": 9,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-needle-census.py",
+                "startLine": 3,
+                "endLine": 28,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/domain/notification_center.h",
+                "startLine": 34,
+                "endLine": 40,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/vm/mut/gmut46-l4e-l4g-notice-visibility.sh",
+                "startLine": 252,
+                "endLine": 261,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 2048,
+                "endLine": 2048,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/src/domain/notification_center.h",
+                "startLine": 34,
+                "endLine": 40,
+                "rankScore": 0.035454545454545454
+              },
+              {
+                "file": "client-qt/src/auth/AuthManager.h",
+                "startLine": 104,
+                "endLine": 113,
+                "rankScore": 0.032499999999999994
+              },
+              {
+                "file": "scripts/vm/mut/gmut25-notify-todo-dims.sh",
+                "startLine": 1,
+                "endLine": 9,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "server/internal/domain/farm/order.go",
+                "startLine": 214,
+                "endLine": 220,
+                "rankScore": 0.031621621621621625
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-needle-census.py",
+                "startLine": 3,
+                "endLine": 28,
+                "rankScore": 0.03125
+              }
+            ]
+          },
+          "seq-field-shared": {
+            "query": "消息的 seq 字段在哪些地方被读写？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-seq.sh",
+                "startLine": 1485,
+                "endLine": 1497,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r249-batch67-20261130/pre-fix-r3-land-seq.sh",
+                "startLine": 1460,
+                "endLine": 1472,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 1417,
+                "endLine": 1426,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/persist/local_store.cpp",
+                "startLine": 263,
+                "endLine": 274,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/domain/message_model.cpp",
+                "startLine": 333,
+                "endLine": 339,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/src/persist/local_store.cpp",
+                "startLine": 263,
+                "endLine": 274,
+                "rankScore": 0.03441176470588235
+              },
+              {
+                "file": "client-qt/src/domain/message_model.cpp",
+                "startLine": 333,
+                "endLine": 339,
+                "rankScore": 0.033428571428571426
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-seq.sh",
+                "startLine": 1485,
+                "endLine": 1497,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r249-batch67-20261130/pre-fix-r3-land-seq.sh",
+                "startLine": 1460,
+                "endLine": 1472,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 1417,
+                "endLine": 1426,
+                "rankScore": 0.030303030303030304
+              }
+            ]
+          },
+          "go-run-init": {
+            "query": "服务端启动入口 Run 会初始化哪些缓存/配置？",
+            "raw": [
+              {
+                "file": "scripts/target/gui-14-run.sh",
+                "startLine": 1,
+                "endLine": 10,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/run-all-tests.sh",
+                "startLine": 77,
+                "endLine": 86,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/vm/run-full-suite-on-vm.sh",
+                "startLine": 12,
+                "endLine": 24,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/vm/run-final-chain.sh",
+                "startLine": 429,
+                "endLine": 439,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/components/RuneCounter.qml",
+                "startLine": 1,
+                "endLine": 18,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "scripts/target/gui-14-run.sh",
+                "startLine": 1,
+                "endLine": 10,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "scripts/run-all-tests.sh",
+                "startLine": 77,
+                "endLine": 86,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "scripts/vm/run-full-suite-on-vm.sh",
+                "startLine": 12,
+                "endLine": 24,
+                "rankScore": 0.030303030303030304
+              },
+              {
+                "file": "server/internal/app/app.go",
+                "startLine": 217,
+                "endLine": 226,
+                "rankScore": 0.029999999999999995
+              },
+              {
+                "file": "scripts/vm/run-final-chain.sh",
+                "startLine": 429,
+                "endLine": 439,
+                "rankScore": 0.029411764705882353
+              }
+            ]
+          },
+          "notification-route-target": {
+            "query": "点通知弹窗后，路由目标是哪一种？",
+            "raw": [
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 1900,
+                "endLine": 1908,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 3972,
+                "endLine": 3978,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/app/Router.js",
+                "startLine": 1,
+                "endLine": 10,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-measure.py",
+                "startLine": 479,
+                "endLine": 496,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 1840,
+                "endLine": 1840,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-measure.py",
+                "startLine": 479,
+                "endLine": 496,
+                "rankScore": 0.03441176470588235
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 1900,
+                "endLine": 1908,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 3972,
+                "endLine": 3978,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "client-qt/qml/app/Router.js",
+                "startLine": 1,
+                "endLine": 10,
+                "rankScore": 0.030303030303030304
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 1840,
+                "endLine": 1840,
+                "rankScore": 0.02857142857142857
+              }
+            ]
+          }
+        }
+      },
+      "coldStart": {
+        "dataset-b:zh": 477,
+        "dataset-b:en": 495,
+        "myim": 10299
+      },
+      "latency": {
+        "dataset-b:zh": {
+          "median": 476,
+          "p90": 543
+        },
+        "dataset-b:en": {
+          "median": 479,
+          "p90": 503
+        },
+        "myim": {
+          "median": 1163,
+          "p90": 10840
+        }
+      },
+      "cacheBytes": 385001521
+    },
+    "soupe1hn2": {
+      "modelName": "<models>/distill/models/semble-zh-qwen3-soupe1hn2-512d-int8",
+      "cacheDir": "<dsh-home>/workspace-wiki-data/ab-semble-cache/semble-zh-qwen3-soupe1hn2-512d-int8-a86111ba",
+      "datasetB": {
+        "zh": {
+          "n": 110,
+          "errors": 0,
+          "sec": 12.9,
+          "raw": {
+            "metrics": {
+              "ndcg10_graded": 0.2046,
+              "ndcg10_binary": 0.1151,
+              "mrr_graded": 0.1658,
+              "recall10_graded": 0.4106,
+              "file_mrr": 0.2995,
+              "file_hit5": 0.5909
+            },
+            "latencyMs": {
+              "median": 460,
+              "p90": 482,
+              "cold": 498
+            }
+          },
+          "map": {
+            "metrics": {
+              "ndcg10_graded": 0.2492,
+              "ndcg10_binary": 0.1395,
+              "mrr_graded": 0.2439,
+              "recall10_graded": 0.4076,
+              "file_mrr": 0.3703,
+              "file_hit5": 0.6091
+            }
+          }
+        },
+        "en": {
+          "n": 110,
+          "errors": 0,
+          "sec": 12.8,
+          "raw": {
+            "metrics": {
+              "ndcg10_graded": 0.4856,
+              "ndcg10_binary": 0.2757,
+              "mrr_graded": 0.5551,
+              "recall10_graded": 0.603,
+              "file_mrr": 0.7487,
+              "file_hit5": 0.9273
+            },
+            "latencyMs": {
+              "median": 460,
+              "p90": 469,
+              "cold": 441
+            }
+          }
+        }
+      },
+      "myim": {
+        "n": 10,
+        "errors": 0,
+        "sec": 17.2,
+        "raw": {
+          "metrics": {
+            "fileHit1": 0.1,
+            "fileHit3": 0.3,
+            "fileHit5": 0.5,
+            "fileHit10": 0.7,
+            "nodeHit1": 0.1,
+            "nodeHit3": 0.1,
+            "nodeHit5": 0.1,
+            "nodeHit10": 0.2,
+            "nodeMRR": 0.11,
+            "nodeRecall10": 0.1
+          },
+          "latencyMs": {
+            "median": 1050,
+            "p90": 15431,
+            "cold": 15037
+          }
+        },
+        "map": {
+          "metrics": {
+            "fileHit1": 0.2,
+            "fileHit3": 0.6,
+            "fileHit5": 0.6,
+            "fileHit10": 0.7,
+            "nodeHit1": 0.1,
+            "nodeHit3": 0.2,
+            "nodeHit5": 0.2,
+            "nodeHit10": 0.2,
+            "nodeMRR": 0.15,
+            "nodeRecall10": 0.1
+          }
+        },
+        "perQuestion": [
+          {
+            "id": "notification-click-route",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "new-message-notify-emit",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "login-success-qml",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "logout-context-call",
+            "raw": {
+              "k": 10,
+              "fileHit1": 1,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 1,
+              "nodeHit3": 1,
+              "nodeHit5": 1,
+              "nodeHit10": 1,
+              "nodeMRR": 1,
+              "nodeRecall10": 0.5
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 1,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 1,
+              "nodeHit3": 1,
+              "nodeHit5": 1,
+              "nodeHit10": 1,
+              "nodeMRR": 1,
+              "nodeRecall10": 0.5
+            }
+          },
+          {
+            "id": "announcement-detail-route",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "worker-jobs-config",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "auth-changed-signal",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "seq-field-shared",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 1,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "go-run-init",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 1,
+              "nodeMRR": 0.1,
+              "nodeRecall10": 0.5
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 1,
+              "nodeHit5": 1,
+              "nodeHit10": 1,
+              "nodeMRR": 0.5,
+              "nodeRecall10": 0.5
+            }
+          },
+          {
+            "id": "notification-route-target",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          }
+        ],
+        "hitsForJudge": {
+          "notification-click-route": {
+            "query": "点新消息通知弹窗后，没有跳到对应会话并定位到那条消息",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 2215,
+                "endLine": 2219,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/panels/ChatView.qml",
+                "startLine": 1101,
+                "endLine": 1118,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/panels/MessageListView.qml",
+                "startLine": 329,
+                "endLine": 341,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 1921,
+                "endLine": 1928,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-measure.py",
+                "startLine": 479,
+                "endLine": 496,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/qml/panels/MessageListView.qml",
+                "startLine": 329,
+                "endLine": 341,
+                "rankScore": 0.04
+              },
+              {
+                "file": "client-qt/qml/panels/ChatView.qml",
+                "startLine": 1101,
+                "endLine": 1118,
+                "rankScore": 0.0365625
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-measure.py",
+                "startLine": 479,
+                "endLine": 496,
+                "rankScore": 0.033428571428571426
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 2215,
+                "endLine": 2219,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "client-qt/src/domain/notification_center.h",
+                "startLine": 41,
+                "endLine": 49,
+                "rankScore": 0.029999999999999995
+              }
+            ]
+          },
+          "new-message-notify-emit": {
+            "query": "新消息到达后，是谁发出通知信号 notify 的？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-notify-seed.py",
+                "startLine": 178,
+                "endLine": 183,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/store/NotifyStore.cpp",
+                "startLine": 46,
+                "endLine": 61,
+                "snippet": ""
+              },
+              {
+                "file": "server/internal/domain/notify/service.go",
+                "startLine": 89,
+                "endLine": 98,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 1868,
+                "endLine": 1873,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/pages/NotificationsPage.qml",
+                "startLine": 97,
+                "endLine": 113,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/src/store/NotifyStore.cpp",
+                "startLine": 46,
+                "endLine": 61,
+                "rankScore": 0.0365625
+              },
+              {
+                "file": "server/internal/domain/notify/service.go",
+                "startLine": 89,
+                "endLine": 98,
+                "rankScore": 0.035454545454545454
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 582,
+                "endLine": 597,
+                "rankScore": 0.033846153846153845
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-notify-seed.py",
+                "startLine": 178,
+                "endLine": 183,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "client-qt/qml/pages/NotificationsPage.qml",
+                "startLine": 97,
+                "endLine": 113,
+                "rankScore": 0.032
+              }
+            ]
+          },
+          "login-success-qml": {
+            "query": "登录成功后，界面怎么收到通知？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-notify-seed.py",
+                "startLine": 178,
+                "endLine": 183,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 1880,
+                "endLine": 1887,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 898,
+                "endLine": 903,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/windows/LoginWindow.qml",
+                "startLine": 103,
+                "endLine": 125,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/vm/mut/gmut46-l4e-l4g-notice-visibility.sh",
+                "startLine": 33,
+                "endLine": 39,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/qml/windows/LoginWindow.qml",
+                "startLine": 103,
+                "endLine": 125,
+                "rankScore": 0.03735294117647059
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 582,
+                "endLine": 597,
+                "rankScore": 0.034736842105263156
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-notify-seed.py",
+                "startLine": 178,
+                "endLine": 183,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 1880,
+                "endLine": 1887,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 898,
+                "endLine": 903,
+                "rankScore": 0.030303030303030304
+              }
+            ]
+          },
+          "logout-context-call": {
+            "query": "用户资料拉取完后，调用了哪个 C++ 方法退出登录？",
+            "raw": [
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 689,
+                "endLine": 707,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 637,
+                "endLine": 656,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/auth/AuthManager.cpp",
+                "startLine": 288,
+                "endLine": 309,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 1123,
+                "endLine": 1131,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/auth/AuthManager.h",
+                "startLine": 135,
+                "endLine": 146,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 689,
+                "endLine": 707,
+                "rankScore": 0.04258064516129032
+              },
+              {
+                "file": "client-qt/src/auth/AuthManager.cpp",
+                "startLine": 288,
+                "endLine": 309,
+                "rankScore": 0.035454545454545454
+              },
+              {
+                "file": "client-qt/qml/windows/LoginWindow.qml",
+                "startLine": 126,
+                "endLine": 135,
+                "rankScore": 0.035277777777777776
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 637,
+                "endLine": 656,
+                "rankScore": 0.035
+              },
+              {
+                "file": "client-qt/qml/theme/ToastService.qml",
+                "startLine": 1,
+                "endLine": 20,
+                "rankScore": 0.03432432432432433
+              }
+            ]
+          },
+          "announcement-detail-route": {
+            "query": "点开一条公告加载详情时，前端调用了哪个后端接口？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 3280,
+                "endLine": 3287,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 1840,
+                "endLine": 1840,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 475,
+                "endLine": 491,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/store/AnnouncementStore.cpp",
+                "startLine": 39,
+                "endLine": 48,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-ledger.py",
+                "startLine": 2,
+                "endLine": 16,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 475,
+                "endLine": 491,
+                "rankScore": 0.035454545454545454
+              },
+              {
+                "file": "client-qt/src/store/AnnouncementStore.cpp",
+                "startLine": 39,
+                "endLine": 48,
+                "rankScore": 0.03441176470588235
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 3280,
+                "endLine": 3287,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 1840,
+                "endLine": 1840,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "client-qt/src/domain/chat_controller.h",
+                "startLine": 273,
+                "endLine": 279,
+                "rankScore": 0.029249999999999998
+              }
+            ]
+          },
+          "worker-jobs-config": {
+            "query": "后台并行任务数由哪个配置键决定？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 2138,
+                "endLine": 2140,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/gui-round3.sh",
+                "startLine": 858,
+                "endLine": 861,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-ledger.py",
+                "startLine": 649,
+                "endLine": 652,
+                "snippet": ""
+              },
+              {
+                "file": "server/internal/scheduler/scheduler.go",
+                "startLine": 69,
+                "endLine": 78,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-station-tally.py",
+                "startLine": 2,
+                "endLine": 21,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "server/internal/scheduler/scheduler.go",
+                "startLine": 69,
+                "endLine": 78,
+                "rankScore": 0.03441176470588235
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 2138,
+                "endLine": 2140,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/gui-round3.sh",
+                "startLine": 858,
+                "endLine": 861,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-ledger.py",
+                "startLine": 649,
+                "endLine": 652,
+                "rankScore": 0.030303030303030304
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-station-tally.py",
+                "startLine": 2,
+                "endLine": 21,
+                "rankScore": 0.02857142857142857
+              }
+            ]
+          },
+          "auth-changed-signal": {
+            "query": "登录状态变化时，哪个信号会通知界面？由哪些函数发出？",
+            "raw": [
+              {
+                "file": "client-qt/qml/panels/FavoritesPanel.qml",
+                "startLine": 26,
+                "endLine": 48,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 1123,
+                "endLine": 1131,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 1598,
+                "endLine": 1611,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 689,
+                "endLine": 707,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/windows/LoginWindow.qml",
+                "startLine": 126,
+                "endLine": 135,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/qml/panels/FavoritesPanel.qml",
+                "startLine": 26,
+                "endLine": 48,
+                "rankScore": 0.04096774193548387
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 689,
+                "endLine": 707,
+                "rankScore": 0.03882352941176471
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 1598,
+                "endLine": 1611,
+                "rankScore": 0.03848484848484849
+              },
+              {
+                "file": "client-qt/qml/windows/LoginWindow.qml",
+                "startLine": 126,
+                "endLine": 135,
+                "rankScore": 0.03628571428571428
+              },
+              {
+                "file": "client-qt/src/domain/notification_center.h",
+                "startLine": 34,
+                "endLine": 40,
+                "rankScore": 0.032499999999999994
+              }
+            ]
+          },
+          "seq-field-shared": {
+            "query": "消息的 seq 字段在哪些地方被读写？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-seq.sh",
+                "startLine": 1485,
+                "endLine": 1497,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r249-batch67-20261130/pre-fix-r3-land-seq.sh",
+                "startLine": 1460,
+                "endLine": 1472,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/domain/message_model.cpp",
+                "startLine": 634,
+                "endLine": 656,
+                "snippet": ""
+              },
+              {
+                "file": "server/vendor/github.com/bytedance/sonic/internal/native/avx/get_by_path_text_amd64.go",
+                "startLine": 5363,
+                "endLine": 5377,
+                "snippet": ""
+              },
+              {
+                "file": "server/vendor/golang.org/x/sys/unix/zerrors_linux.go",
+                "startLine": 1922,
+                "endLine": 1935,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/src/domain/message_model.cpp",
+                "startLine": 634,
+                "endLine": 656,
+                "rankScore": 0.04454545454545455
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-seq.sh",
+                "startLine": 1485,
+                "endLine": 1497,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r249-batch67-20261130/pre-fix-r3-land-seq.sh",
+                "startLine": 1460,
+                "endLine": 1472,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "client-qt/src/domain/message_model.h",
+                "startLine": 68,
+                "endLine": 75,
+                "rankScore": 0.030789473684210523
+              },
+              {
+                "file": "server/vendor/github.com/bytedance/sonic/internal/native/avx/get_by_path_text_amd64.go",
+                "startLine": 5363,
+                "endLine": 5377,
+                "rankScore": 0.029411764705882353
+              }
+            ]
+          },
+          "go-run-init": {
+            "query": "服务端启动入口 Run 会初始化哪些缓存/配置？",
+            "raw": [
+              {
+                "file": "scripts/target/gui-14-run.sh",
+                "startLine": 1,
+                "endLine": 10,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/run-all-tests.sh",
+                "startLine": 77,
+                "endLine": 86,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/vm/run-full-suite-on-vm.sh",
+                "startLine": 12,
+                "endLine": 24,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/vm/run-final-chain.sh",
+                "startLine": 429,
+                "endLine": 439,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/components/RuneCounter.qml",
+                "startLine": 1,
+                "endLine": 18,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "server/internal/pkg/dbbackup/dbbackup.go",
+                "startLine": 1,
+                "endLine": 26,
+                "rankScore": 0.03972972972972973
+              },
+              {
+                "file": "server/internal/app/app.go",
+                "startLine": 82,
+                "endLine": 97,
+                "rankScore": 0.03675
+              },
+              {
+                "file": "scripts/target/gui-14-run.sh",
+                "startLine": 1,
+                "endLine": 10,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "scripts/run-all-tests.sh",
+                "startLine": 77,
+                "endLine": 86,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "scripts/vm/run-full-suite-on-vm.sh",
+                "startLine": 12,
+                "endLine": 24,
+                "rankScore": 0.030303030303030304
+              }
+            ]
+          },
+          "notification-route-target": {
+            "query": "点通知弹窗后，路由目标是哪一种？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 2210,
+                "endLine": 2214,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-measure.py",
+                "startLine": 479,
+                "endLine": 496,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/pages/NotificationsPage.qml",
+                "startLine": 1,
+                "endLine": 20,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 366,
+                "endLine": 385,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 868,
+                "endLine": 873,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-measure.py",
+                "startLine": 479,
+                "endLine": 496,
+                "rankScore": 0.0365625
+              },
+              {
+                "file": "client-qt/src/domain/notification_center.cpp",
+                "startLine": 127,
+                "endLine": 148,
+                "rankScore": 0.034736842105263156
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 366,
+                "endLine": 385,
+                "rankScore": 0.03441176470588235
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 2210,
+                "endLine": 2214,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "client-qt/qml/pages/NotificationsPage.qml",
+                "startLine": 1,
+                "endLine": 20,
+                "rankScore": 0.030303030303030304
+              }
+            ]
+          }
+        }
+      },
+      "coldStart": {
+        "dataset-b:zh": 498,
+        "dataset-b:en": 441,
+        "myim": 15037
+      },
+      "latency": {
+        "dataset-b:zh": {
+          "median": 460,
+          "p90": 482
+        },
+        "dataset-b:en": {
+          "median": 460,
+          "p90": 469
+        },
+        "myim": {
+          "median": 1050,
+          "p90": 15431
+        }
+      },
+      "cacheBytes": 502552965
+    },
+    "soupe1hn2judge": {
+      "modelName": "<models>/distill/models/semble-zh-qwen3-soupe1hn2judge-512d-int8",
+      "cacheDir": "<dsh-home>/workspace-wiki-data/ab-semble-cache/semble-zh-qwen3-soupe1hn2judge-512d-int8-7b2b2b9e",
+      "datasetB": {
+        "zh": {
+          "n": 110,
+          "errors": 0,
+          "sec": 12.9,
+          "raw": {
+            "metrics": {
+              "ndcg10_graded": 0.2059,
+              "ndcg10_binary": 0.1166,
+              "mrr_graded": 0.1682,
+              "recall10_graded": 0.4136,
+              "file_mrr": 0.2935,
+              "file_hit5": 0.5818
+            },
+            "latencyMs": {
+              "median": 460,
+              "p90": 475,
+              "cold": 510
+            }
+          },
+          "map": {
+            "metrics": {
+              "ndcg10_graded": 0.2512,
+              "ndcg10_binary": 0.1421,
+              "mrr_graded": 0.2474,
+              "recall10_graded": 0.4136,
+              "file_mrr": 0.3639,
+              "file_hit5": 0.6091
+            }
+          }
+        },
+        "en": {
+          "n": 110,
+          "errors": 0,
+          "sec": 13,
+          "raw": {
+            "metrics": {
+              "ndcg10_graded": 0.4894,
+              "ndcg10_binary": 0.2762,
+              "mrr_graded": 0.5571,
+              "recall10_graded": 0.6061,
+              "file_mrr": 0.7469,
+              "file_hit5": 0.9273
+            },
+            "latencyMs": {
+              "median": 466,
+              "p90": 478,
+              "cold": 454
+            }
+          }
+        }
+      },
+      "myim": {
+        "n": 10,
+        "errors": 0,
+        "sec": 17.4,
+        "raw": {
+          "metrics": {
+            "fileHit1": 0.1,
+            "fileHit3": 0.3,
+            "fileHit5": 0.5,
+            "fileHit10": 0.7,
+            "nodeHit1": 0.1,
+            "nodeHit3": 0.1,
+            "nodeHit5": 0.1,
+            "nodeHit10": 0.2,
+            "nodeMRR": 0.11,
+            "nodeRecall10": 0.0833
+          },
+          "latencyMs": {
+            "median": 1090,
+            "p90": 15715,
+            "cold": 15402
+          }
+        },
+        "map": {
+          "metrics": {
+            "fileHit1": 0.3,
+            "fileHit3": 0.6,
+            "fileHit5": 0.6,
+            "fileHit10": 0.7,
+            "nodeHit1": 0.1,
+            "nodeHit3": 0.2,
+            "nodeHit5": 0.2,
+            "nodeHit10": 0.2,
+            "nodeMRR": 0.1333,
+            "nodeRecall10": 0.0833
+          }
+        },
+        "perQuestion": [
+          {
+            "id": "login-success-qml",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 1,
+              "nodeMRR": 0.1,
+              "nodeRecall10": 0.3333333333333333
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 1,
+              "nodeHit5": 1,
+              "nodeHit10": 1,
+              "nodeMRR": 0.3333333333333333,
+              "nodeRecall10": 0.3333333333333333
+            }
+          },
+          {
+            "id": "new-message-notify-emit",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "logout-context-call",
+            "raw": {
+              "k": 10,
+              "fileHit1": 1,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 1,
+              "nodeHit3": 1,
+              "nodeHit5": 1,
+              "nodeHit10": 1,
+              "nodeMRR": 1,
+              "nodeRecall10": 0.5
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 1,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 1,
+              "nodeHit3": 1,
+              "nodeHit5": 1,
+              "nodeHit10": 1,
+              "nodeMRR": 1,
+              "nodeRecall10": 0.5
+            }
+          },
+          {
+            "id": "notification-click-route",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "announcement-detail-route",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 1,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "worker-jobs-config",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "seq-field-shared",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 1,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "auth-changed-signal",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "go-run-init",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 0,
+              "fileHit10": 0,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          },
+          {
+            "id": "notification-route-target",
+            "raw": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 0,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            },
+            "map": {
+              "k": 10,
+              "fileHit1": 0,
+              "fileHit3": 1,
+              "fileHit5": 1,
+              "fileHit10": 1,
+              "nodeHit1": 0,
+              "nodeHit3": 0,
+              "nodeHit5": 0,
+              "nodeHit10": 0,
+              "nodeMRR": 0,
+              "nodeRecall10": 0
+            }
+          }
+        ],
+        "hitsForJudge": {
+          "login-success-qml": {
+            "query": "登录成功后，界面怎么收到通知？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-notify-seed.py",
+                "startLine": 178,
+                "endLine": 183,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 1880,
+                "endLine": 1887,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 898,
+                "endLine": 903,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/windows/LoginWindow.qml",
+                "startLine": 103,
+                "endLine": 125,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/vm/mut/gmut46-l4e-l4g-notice-visibility.sh",
+                "startLine": 33,
+                "endLine": 39,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/qml/windows/LoginWindow.qml",
+                "startLine": 103,
+                "endLine": 125,
+                "rankScore": 0.03735294117647059
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 582,
+                "endLine": 597,
+                "rankScore": 0.034736842105263156
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 689,
+                "endLine": 707,
+                "rankScore": 0.033
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-notify-seed.py",
+                "startLine": 178,
+                "endLine": 183,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 1880,
+                "endLine": 1887,
+                "rankScore": 0.03125
+              }
+            ]
+          },
+          "new-message-notify-emit": {
+            "query": "新消息到达后，是谁发出通知信号 notify 的？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-notify-seed.py",
+                "startLine": 178,
+                "endLine": 183,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/store/NotifyStore.cpp",
+                "startLine": 46,
+                "endLine": 61,
+                "snippet": ""
+              },
+              {
+                "file": "server/internal/domain/notify/service.go",
+                "startLine": 89,
+                "endLine": 98,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 1868,
+                "endLine": 1873,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/pages/NotificationsPage.qml",
+                "startLine": 97,
+                "endLine": 113,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/src/store/NotifyStore.cpp",
+                "startLine": 46,
+                "endLine": 61,
+                "rankScore": 0.0365625
+              },
+              {
+                "file": "server/internal/domain/notify/service.go",
+                "startLine": 89,
+                "endLine": 98,
+                "rankScore": 0.035454545454545454
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 582,
+                "endLine": 597,
+                "rankScore": 0.033846153846153845
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-notify-seed.py",
+                "startLine": 178,
+                "endLine": 183,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "client-qt/qml/pages/NotificationsPage.qml",
+                "startLine": 97,
+                "endLine": 113,
+                "rankScore": 0.032
+              }
+            ]
+          },
+          "logout-context-call": {
+            "query": "用户资料拉取完后，调用了哪个 C++ 方法退出登录？",
+            "raw": [
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 689,
+                "endLine": 707,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 637,
+                "endLine": 656,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/auth/AuthManager.cpp",
+                "startLine": 288,
+                "endLine": 309,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 1712,
+                "endLine": 1718,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/auth/AuthManager.h",
+                "startLine": 135,
+                "endLine": 146,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 689,
+                "endLine": 707,
+                "rankScore": 0.04258064516129032
+              },
+              {
+                "file": "client-qt/src/auth/AuthManager.cpp",
+                "startLine": 288,
+                "endLine": 309,
+                "rankScore": 0.035454545454545454
+              },
+              {
+                "file": "client-qt/qml/windows/LoginWindow.qml",
+                "startLine": 126,
+                "endLine": 135,
+                "rankScore": 0.035277777777777776
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 637,
+                "endLine": 656,
+                "rankScore": 0.035
+              },
+              {
+                "file": "client-qt/src/auth/AuthManager.h",
+                "startLine": 135,
+                "endLine": 146,
+                "rankScore": 0.033428571428571426
+              }
+            ]
+          },
+          "notification-click-route": {
+            "query": "点新消息通知弹窗后，没有跳到对应会话并定位到那条消息",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 2215,
+                "endLine": 2219,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/panels/ChatView.qml",
+                "startLine": 1101,
+                "endLine": 1118,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/panels/MessageListView.qml",
+                "startLine": 329,
+                "endLine": 341,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 1921,
+                "endLine": 1928,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-measure.py",
+                "startLine": 479,
+                "endLine": 496,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/qml/panels/MessageListView.qml",
+                "startLine": 329,
+                "endLine": 341,
+                "rankScore": 0.04
+              },
+              {
+                "file": "client-qt/qml/panels/ChatView.qml",
+                "startLine": 1101,
+                "endLine": 1118,
+                "rankScore": 0.0365625
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-measure.py",
+                "startLine": 479,
+                "endLine": 496,
+                "rankScore": 0.033428571428571426
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 2215,
+                "endLine": 2219,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 1921,
+                "endLine": 1928,
+                "rankScore": 0.029411764705882353
+              }
+            ]
+          },
+          "announcement-detail-route": {
+            "query": "点开一条公告加载详情时，前端调用了哪个后端接口？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 3280,
+                "endLine": 3287,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 1840,
+                "endLine": 1840,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/store/AnnouncementStore.cpp",
+                "startLine": 39,
+                "endLine": 48,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 475,
+                "endLine": 491,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-edit-seed.py",
+                "startLine": 2,
+                "endLine": 36,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/src/store/AnnouncementStore.cpp",
+                "startLine": 39,
+                "endLine": 48,
+                "rankScore": 0.035454545454545454
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 475,
+                "endLine": 491,
+                "rankScore": 0.03441176470588235
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 3280,
+                "endLine": 3287,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 1840,
+                "endLine": 1840,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "client-qt/src/domain/chat_controller.h",
+                "startLine": 273,
+                "endLine": 279,
+                "rankScore": 0.029249999999999998
+              }
+            ]
+          },
+          "worker-jobs-config": {
+            "query": "后台并行任务数由哪个配置键决定？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 2138,
+                "endLine": 2140,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/gui-round3.sh",
+                "startLine": 858,
+                "endLine": 861,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-ledger.py",
+                "startLine": 649,
+                "endLine": 652,
+                "snippet": ""
+              },
+              {
+                "file": "server/internal/scheduler/scheduler.go",
+                "startLine": 69,
+                "endLine": 78,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-station-tally.py",
+                "startLine": 2,
+                "endLine": 21,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "server/internal/scheduler/scheduler.go",
+                "startLine": 69,
+                "endLine": 78,
+                "rankScore": 0.03441176470588235
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 2138,
+                "endLine": 2140,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/gui-round3.sh",
+                "startLine": 858,
+                "endLine": 861,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-ledger.py",
+                "startLine": 649,
+                "endLine": 652,
+                "rankScore": 0.030303030303030304
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-station-tally.py",
+                "startLine": 2,
+                "endLine": 21,
+                "rankScore": 0.02857142857142857
+              }
+            ]
+          },
+          "seq-field-shared": {
+            "query": "消息的 seq 字段在哪些地方被读写？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-seq.sh",
+                "startLine": 1485,
+                "endLine": 1497,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r249-batch67-20261130/pre-fix-r3-land-seq.sh",
+                "startLine": 1460,
+                "endLine": 1472,
+                "snippet": ""
+              },
+              {
+                "file": "server/vendor/github.com/bytedance/sonic/internal/native/avx/get_by_path_text_amd64.go",
+                "startLine": 5363,
+                "endLine": 5377,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/src/domain/message_model.cpp",
+                "startLine": 333,
+                "endLine": 339,
+                "snippet": ""
+              },
+              {
+                "file": "server/vendor/golang.org/x/sys/unix/zerrors_linux.go",
+                "startLine": 1922,
+                "endLine": 1935,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/src/domain/message_model.cpp",
+                "startLine": 333,
+                "endLine": 339,
+                "rankScore": 0.03441176470588235
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-land-seq.sh",
+                "startLine": 1485,
+                "endLine": 1497,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r249-batch67-20261130/pre-fix-r3-land-seq.sh",
+                "startLine": 1460,
+                "endLine": 1472,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "server/vendor/github.com/bytedance/sonic/internal/native/avx/get_by_path_text_amd64.go",
+                "startLine": 5363,
+                "endLine": 5377,
+                "rankScore": 0.030303030303030304
+              },
+              {
+                "file": "client-qt/src/domain/message_model.h",
+                "startLine": 68,
+                "endLine": 75,
+                "rankScore": 0.029999999999999995
+              }
+            ]
+          },
+          "auth-changed-signal": {
+            "query": "登录状态变化时，哪个信号会通知界面？由哪些函数发出？",
+            "raw": [
+              {
+                "file": "client-qt/qml/panels/FavoritesPanel.qml",
+                "startLine": 26,
+                "endLine": 48,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/target/gui-walk.sh",
+                "startLine": 1123,
+                "endLine": 1131,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 1598,
+                "endLine": 1611,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 689,
+                "endLine": 707,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/windows/LoginWindow.qml",
+                "startLine": 126,
+                "endLine": 135,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "client-qt/qml/panels/FavoritesPanel.qml",
+                "startLine": 26,
+                "endLine": 48,
+                "rankScore": 0.04096774193548387
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 689,
+                "endLine": 707,
+                "rankScore": 0.03882352941176471
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 1598,
+                "endLine": 1611,
+                "rankScore": 0.03848484848484849
+              },
+              {
+                "file": "client-qt/qml/windows/LoginWindow.qml",
+                "startLine": 126,
+                "endLine": 135,
+                "rankScore": 0.03628571428571428
+              },
+              {
+                "file": "client-qt/src/domain/notification_center.h",
+                "startLine": 34,
+                "endLine": 40,
+                "rankScore": 0.032499999999999994
+              }
+            ]
+          },
+          "go-run-init": {
+            "query": "服务端启动入口 Run 会初始化哪些缓存/配置？",
+            "raw": [
+              {
+                "file": "scripts/target/gui-14-run.sh",
+                "startLine": 1,
+                "endLine": 10,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/run-all-tests.sh",
+                "startLine": 77,
+                "endLine": 86,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/vm/run-full-suite-on-vm.sh",
+                "startLine": 12,
+                "endLine": 24,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/vm/run-final-chain.sh",
+                "startLine": 429,
+                "endLine": 439,
+                "snippet": ""
+              },
+              {
+                "file": "scripts/ci/run-all.sh",
+                "startLine": 1,
+                "endLine": 14,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "server/internal/pkg/dbbackup/dbbackup.go",
+                "startLine": 1,
+                "endLine": 26,
+                "rankScore": 0.038684210526315786
+              },
+              {
+                "file": "scripts/target/gui-14-run.sh",
+                "startLine": 1,
+                "endLine": 10,
+                "rankScore": 0.03225806451612903
+              },
+              {
+                "file": "scripts/run-all-tests.sh",
+                "startLine": 77,
+                "endLine": 86,
+                "rankScore": 0.03125
+              },
+              {
+                "file": "scripts/vm/run-full-suite-on-vm.sh",
+                "startLine": 12,
+                "endLine": 24,
+                "rankScore": 0.030303030303030304
+              },
+              {
+                "file": "scripts/vm/run-final-chain.sh",
+                "startLine": 429,
+                "endLine": 439,
+                "rankScore": 0.029411764705882353
+              }
+            ]
+          },
+          "notification-route-target": {
+            "query": "点通知弹窗后，路由目标是哪一种？",
+            "raw": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 2210,
+                "endLine": 2214,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-measure.py",
+                "startLine": 479,
+                "endLine": 496,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/pages/NotificationsPage.qml",
+                "startLine": 1,
+                "endLine": 20,
+                "snippet": ""
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 366,
+                "endLine": 385,
+                "snippet": ""
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-ledger-guard-proof.sh",
+                "startLine": 1840,
+                "endLine": 1840,
+                "snippet": ""
+              }
+            ],
+            "map": [
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-measure.py",
+                "startLine": 479,
+                "endLine": 496,
+                "rankScore": 0.0365625
+              },
+              {
+                "file": "client-qt/src/domain/notification_center.cpp",
+                "startLine": 127,
+                "endLine": 148,
+                "rankScore": 0.034736842105263156
+              },
+              {
+                "file": "client-qt/qml/app/App.qml",
+                "startLine": 366,
+                "endLine": 385,
+                "rankScore": 0.03441176470588235
+              },
+              {
+                "file": "client-qt/qml/windows/MainWindow.qml",
+                "startLine": 497,
+                "endLine": 510,
+                "rankScore": 0.03256410256410256
+              },
+              {
+                "file": "docs/ui-ux-polish-review-2026-10-28/round3/evidence/r3-extra.sh",
+                "startLine": 2210,
+                "endLine": 2214,
+                "rankScore": 0.03225806451612903
+              }
+            ]
+          }
+        }
+      },
+      "coldStart": {
+        "dataset-b:zh": 510,
+        "dataset-b:en": 454,
+        "myim": 15402
+      },
+      "latency": {
+        "dataset-b:zh": {
+          "median": 460,
+          "p90": 475
+        },
+        "dataset-b:en": {
+          "median": 466,
+          "p90": 478
+        },
+        "myim": {
+          "median": 1090,
+          "p90": 15715
+        }
+      },
+      "cacheBytes": 502553084
+    }
+  },
+  "finishedAt": "2026-12-22T07:27:18.686Z"
+}

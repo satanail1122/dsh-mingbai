@@ -1,0 +1,357 @@
+{
+  "date": "2026-12-22",
+  "title": "12 题无提醒更难评测（自动接管固化后）",
+  "taskModel": "aliyun/qwen3.8-flash（本轮会话模型；与上一轮 deepseek-v4.1-flash-1214 不同，组内自洽）",
+  "setup": "子代理独立新会话，cwd=DSH插件（非项目目录）→ 验证的是全局 auto-route 注入；提示词仅含项目路径+问题+只读护栏，无任何工具/搜索提示。金标 tests/eval/myim/hard.json（4 新题来自真实修复 commit + 8 道现有题），节点全部在当前地图核实。",
+  "autoTrigger": {
+    "locateFirst": "12/12",
+    "wikiBeforeAnyOther": "12/12"
+  },
+  "runs": {
+    "h1": {
+      "goldenId": "notification-click-route",
+      "firstCodeTool": "workspace_wiki_locate",
+      "locateFirst": true,
+      "wikiCalls": 3,
+      "toolCount": 20,
+      "usage": {
+        "inputTokens": 47648,
+        "outputTokens": 7416,
+        "totalTokens": 2317336
+      },
+      "wallSec": 188.6,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "note": "Top1 App.qml:866-878 命中 on:activated/onPopupRequested；讲清 conversation vs message 缺 seq；额外发现原生气泡无 messageClicked 接线与 dead-entity 误杀",
+      "seq": [
+        "workspace_wiki_locate",
+        "workspace_wiki_search_nodes",
+        "workspace_wiki_search_code",
+        "read",
+        "read",
+        "grep",
+        "read",
+        "grep"
+      ]
+    },
+    "h2": {
+      "goldenId": "seq-field-shared",
+      "firstCodeTool": "workspace_wiki_locate",
+      "locateFirst": true,
+      "wikiCalls": 2,
+      "toolCount": 9,
+      "usage": {
+        "inputTokens": 153626,
+        "outputTokens": 10623,
+        "totalTokens": 916889
+      },
+      "wallSec": 198.9,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "note": "命中期望 data(:28 SeqRole) 与 removeById(清 seqSet)，并给出服务端分配/客户端回填全矩阵（resources+grep 结合）；上一轮两组都没覆盖到的期望函数这轮命中",
+      "seq": [
+        "workspace_wiki_locate",
+        "workspace_wiki_resources",
+        "grep",
+        "grep",
+        "grep",
+        "bash",
+        "read",
+        "read"
+      ]
+    },
+    "h3": {
+      "goldenId": "go-run-init",
+      "firstCodeTool": "workspace_wiki_locate",
+      "locateFirst": true,
+      "wikiCalls": 2,
+      "toolCount": 22,
+      "usage": {
+        "inputTokens": 51480,
+        "outputTokens": 6408,
+        "totalTokens": 2090784
+      },
+      "wallSec": 213.1,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "note": "命中 app.go:Run 与 cache.Init()，列出 7 张缓存 map、配置中心、WS Hub/im 域缓存与调度任务",
+      "seq": [
+        "workspace_wiki_locate",
+        "workspace_wiki_search_nodes",
+        "grep",
+        "read",
+        "read",
+        "grep",
+        "glob",
+        "glob"
+      ]
+    },
+    "h4": {
+      "goldenId": "auth-changed-signal",
+      "firstCodeTool": "workspace_wiki_locate",
+      "locateFirst": true,
+      "wikiCalls": 2,
+      "toolCount": 11,
+      "usage": {
+        "inputTokens": 24734,
+        "outputTokens": 5137,
+        "totalTokens": 939183
+      },
+      "wallSec": 107.4,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "note": "命中 AuthManager.h authChanged + 11 处发出点（含 logout）；还指出 contracts 扫描把 authChanged 标为无 handler 属误报候选",
+      "seq": [
+        "workspace_wiki_locate",
+        "workspace_wiki_contracts",
+        "bash",
+        "bash",
+        "bash",
+        "bash",
+        "bash",
+        "bash"
+      ]
+    },
+    "h5": {
+      "goldenId": "announcement-detail-route",
+      "firstCodeTool": "workspace_wiki_locate",
+      "locateFirst": true,
+      "wikiCalls": 2,
+      "toolCount": 15,
+      "usage": {
+        "inputTokens": 23826,
+        "outputTokens": 3756,
+        "totalTokens": 1262014
+      },
+      "wallSec": 106.5,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "note": "命中 AnnouncementStore loadDetail + GET /api/announcements/:id 路由 + markRead 双请求；locate 当时报“分析中”（重载副作用）但首调仍是 locate",
+      "seq": [
+        "workspace_wiki_locate",
+        "workspace_wiki_status",
+        "bash",
+        "bash",
+        "bash",
+        "bash",
+        "bash",
+        "bash"
+      ]
+    },
+    "h6": {
+      "goldenId": "login-success-qml",
+      "firstCodeTool": "workspace_wiki_locate",
+      "locateFirst": true,
+      "wikiCalls": 1,
+      "toolCount": 15,
+      "usage": {
+        "inputTokens": 29500,
+        "outputTokens": 3841,
+        "totalTokens": 1210429
+      },
+      "wallSec": 97.9,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "note": "login/loginSuccess/onLoginSuccess 3/3 全命中，含首登强制改密闸门与 restoreSession 不发的分支",
+      "seq": [
+        "workspace_wiki_locate",
+        "grep",
+        "read",
+        "read",
+        "read",
+        "read",
+        "grep",
+        "read"
+      ]
+    },
+    "h7": {
+      "goldenId": "logout-context-call",
+      "firstCodeTool": "workspace_wiki_locate",
+      "locateFirst": true,
+      "wikiCalls": 1,
+      "toolCount": 7,
+      "usage": {
+        "inputTokens": 17975,
+        "outputTokens": 2556,
+        "totalTokens": 573235
+      },
+      "wallSec": 60.7,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "note": "onUserInfoFetched→logout() 2/2 命中，区分 forceLogout 路径",
+      "seq": [
+        "workspace_wiki_locate",
+        "bash",
+        "read",
+        "bash",
+        "read",
+        "read",
+        "bash"
+      ]
+    },
+    "h8": {
+      "goldenId": "worker-jobs-config",
+      "firstCodeTool": "workspace_wiki_locate",
+      "locateFirst": true,
+      "wikiCalls": 1,
+      "toolCount": 30,
+      "usage": {
+        "inputTokens": 58489,
+        "outputTokens": 8939,
+        "totalTokens": 2937956
+      },
+      "wallSec": 253.9,
+      "top3Hit": 0,
+      "mainScore": 1,
+      "note": "答成服务端 ws.dispatch_shards/hub.go 常量（服务端视角是正解且指出配置漂移），未命中金标 MYIM_WORKER_JOBS（测试工装环境变量）；金标题面歧义需修订",
+      "seq": [
+        "workspace_wiki_locate",
+        "grep",
+        "grep",
+        "bash",
+        "bash",
+        "bash",
+        "bash",
+        "bash"
+      ]
+    },
+    "h9": {
+      "goldenId": "server-switch-old-token",
+      "firstCodeTool": "workspace_wiki_locate",
+      "locateFirst": true,
+      "wikiCalls": 3,
+      "toolCount": 31,
+      "usage": {
+        "inputTokens": 58582,
+        "outputTokens": 14195,
+        "totalTokens": 2533705
+      },
+      "wallSec": 251.0,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "note": "main.cpp serverAddressApplied 处理器/forceLogout/clearLocalSession/app_config.h 4/4 命中；额外发现手改 server.json 绕过闸门的缺口与 serverUrl 可写属性风险",
+      "seq": [
+        "workspace_wiki_locate",
+        "workspace_wiki_status",
+        "workspace_wiki_search_code",
+        "bash",
+        "read",
+        "bash",
+        "read",
+        "bash"
+      ]
+    },
+    "h10": {
+      "goldenId": "older-history-load-failed",
+      "firstCodeTool": "workspace_wiki_locate",
+      "locateFirst": true,
+      "wikiCalls": 2,
+      "toolCount": 10,
+      "usage": {
+        "inputTokens": 35714,
+        "outputTokens": 5711,
+        "totalTokens": 965585
+      },
+      "wallSec": 118.1,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "note": "fetchHistory/olderLoadFailed/onOlderLoadFailed/retryOlder 4/4 命中，含 git 历史与守卫测试",
+      "seq": [
+        "workspace_wiki_locate",
+        "grep",
+        "workspace_wiki_search_code",
+        "read",
+        "read",
+        "read",
+        "bash",
+        "bash"
+      ]
+    },
+    "h11": {
+      "goldenId": "quit-group-system-message-order",
+      "firstCodeTool": "workspace_wiki_locate",
+      "locateFirst": true,
+      "wikiCalls": 3,
+      "toolCount": 13,
+      "usage": {
+        "inputTokens": 29447,
+        "outputTokens": 4891,
+        "totalTokens": 1195810
+      },
+      "wallSec": 105.6,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "note": "sendGroupSystemMsgInternal/HandleSystemEvent/QuitGroup 命中，讲清先业务后通知与内部事件通道",
+      "seq": [
+        "workspace_wiki_locate",
+        "workspace_wiki_search_code",
+        "workspace_wiki_search_nodes",
+        "read",
+        "bash",
+        "bash",
+        "bash",
+        "bash"
+      ]
+    },
+    "h12": {
+      "goldenId": "download-atomic-save",
+      "firstCodeTool": "workspace_wiki_locate",
+      "locateFirst": true,
+      "wikiCalls": 1,
+      "toolCount": 5,
+      "usage": {
+        "inputTokens": 25558,
+        "outputTokens": 2595,
+        "totalTokens": 596473
+      },
+      "wallSec": 56.5,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "note": "streamDownload/downloadPath 2/2 命中，讲清 QSaveFile+setDirectWriteFallback(false)+Content-Length 对账",
+      "seq": [
+        "workspace_wiki_locate",
+        "read",
+        "bash",
+        "bash",
+        "bash"
+      ]
+    }
+  },
+  "totals": {
+    "top3Hits": "11/12",
+    "mainScore": "23/24",
+    "fabricated": 0,
+    "followups": 0,
+    "toolCalls": 188,
+    "totalTokens": 17539399,
+    "wallSec": 1758.2,
+    "avgTokensPerTask": 1461617,
+    "avgWallPerTask": 146.5
+  },
+  "negativeControls": {
+    "n1-translate": {
+      "wikiCalls": 0,
+      "verdict": "clean，明确按规则未调用"
+    },
+    "n2-leave-note": {
+      "wikiCalls": 2,
+      "verdict": "轻度误触（search_nodes×2 后放弃，答案未受影响）"
+    }
+  },
+  "sembleControl": {
+    "s11-quit-group": {
+      "completed": true,
+      "toolCount": 14,
+      "totalTokens": 1011488,
+      "wallSec": 86.0,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "firstCodeTool": "bash(git show/grep)",
+      "note": "semble 组（禁用明白）答对同题"
+    },
+    "s9/s10/s12": {
+      "completed": false,
+      "reason": "子代理配额 429 限流，重试 3 次未恢复，如实缺测"
+    }
+  }
+}

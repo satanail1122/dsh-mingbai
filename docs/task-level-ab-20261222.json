@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-22",
+  "taskModel": "aliyun/deepseek-v4.1-flash-1214",
+  "note": "子代理工作目录为 DSH插件（非 示例项目 项目目录），因此明白的 systemPrompt 自动提醒未注入；明白组靠全局工具/技能与项目内 project.md 的 MINGBAI-MAP 提醒块；均为全新独立子会话，3题×2组，无文件修改。",
+  "runs": {
+    "s-q1": {
+      "arm": "semble",
+      "task": "Q1",
+      "session": "252d967b-99f5-4e3d-bd27-297e8ef209f8",
+      "toolCalls": {
+        "semble_search": 1,
+        "bash": 1,
+        "grep": 12,
+        "glob": 2,
+        "read": 16
+      },
+      "toolCallCount": 32,
+      "searchLikeCalls": 1,
+      "usage": {
+        "inputTokens": 44219,
+        "outputTokens": 7951,
+        "cacheReadTokens": 1572160,
+        "totalTokens": 1624330
+      },
+      "wallSec": 114.6,
+      "steps": 13,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "fabricated": 0,
+      "followup": 0,
+      "note": "App.qml:866-876 的通知弹窗点击处理覆盖期望节点 on:activated / onPopupRequested；讲清 conversation 与 message 分支差异、缺 seq；未列 MainWindow.openConversationAtSeq 具体位置但正文提到。",
+      "finalText": "① **最可能的原因**：通知弹窗这条链路只传了会话 `convId` 和文案，没有传消息 `seq`/消息 ID；点击后又被固定成 `\"conversation\"` 路由，只调用普通打开会话的逻辑，没有走已有的 `\"message\"` 路由和 `openConversationAtSeq(seq)`，因此无法定位到具体那条消息。若实际表现是“连对应会话都完全没切”，仅凭源码尚不确定，还需看运行态。\n\n② **最该先看的 3 个位置**：\n1. `client-qt/qml/app/App.qml:866-876` — `notifyConn.onPopupRequested` 内的 `p.activated` 点击处理（`:873` 构造路由目标）。\n2. `client-qt/src/domain/notification_center.cpp:147` — `NotificationCenter::onNotify` 发出 `popupRequested`。\n3. `client-qt/src/domain/chat_recv.cpp:309` — `ChatController::handleIncomingMessage` 发出 `notify`。\n\n③ **真实代码证据**：\n1. `client-qt/qml/app/App.qml:873`：`app.navigate(Router.makeTarget(\"conversation\", p.convId, {`\n2. `client-qt/src/domain/notification_center.cpp:147`：`emit popupRequested(convId, t, p);`\n3. `client-qt/src/domain/chat_recv.cpp:309`：`emit notify(convId, title, preview, data.value(QStringLiteral(\"sender_id\")).toVariant().toLongLong(),`"
+    },
+    "s-q2": {
+      "arm": "semble",
+      "task": "Q2",
+      "session": "b33c7ad9-a837-4b9d-a14c-4de20b2b8107",
+      "toolCalls": {
+        "skill": 1,
+        "bash": 26,
+        "semble_search": 2,
+        "read": 3,
+        "team_task_list": 1,
+        "job_kill": 1
+      },
+      "toolCallCount": 34,
+      "searchLikeCalls": 2,
+      "usage": {
+        "inputTokens": 42115,
+        "outputTokens": 13541,
+        "cacheReadTokens": 2602112,
+        "totalTokens": 2657768
+      },
+      "wallSec": 257.2,
+      "steps": 21,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "fabricated": 0,
+      "followup": 0,
+      "note": "AuthManager.cpp:108 login 命中期望节点；正文说明 loginSuccess→onLogin→QML onLoginSuccess 与 WebSocket 通知；首看前3未列 App.qml onLoginSuccess（正文有）。",
+      "finalText": "① 最可能的原因\n登录成功时，`AuthManager::login()` 会在收到登录响应后执行 `emit loginSuccess()`：C++ 侧的 `onLogin()` 会启动 WebSocket 连接并刷新数据，QML 的 `onLoginSuccess` 会切换到主窗口。登录后的新消息和站内提醒由 WebSocket 的下行消息帧推送，再经 `ChatController::onWsMessage()` → `NotificationCenter` → `popupRequested` 交给 QML 弹窗。登录时调用的 `notifyStore->refreshUnread()` 只更新未读角标，不会弹出通知。如果实际现象是“登录后收不到通知”，仅凭静态源码无法确定具体断点；建议优先检查 WebSocket 是否连上、消息帧是否被识别，以及通知判定逻辑是否被免打扰或通知矩阵拦截。\n\n② 最该先看的 3 个位置\n1. [client-qt/src/auth/AuthManager.cpp:108](<<project>/client-qt/src/auth/AuthManager.cpp#L108>) — `AuthManager::login()` 的回调中触发 `loginSuccess()` 信号（登录成功事件的起点）。\n2. [client-qt/src/main.cpp:163](<<project>/client-qt/src/main.cpp#L163>) — `AuthManager::loginSuccess` 连接到 `onLogin()`；同一函数的第 157 行通过 `wsClient->connectToServer(...)` 建立通知通道。\n3. [client-qt/src/domain/chat_recv.cpp:186](<<project>/client-qt/src/domain/chat_recv.cpp#L186>) — `ChatController::onWsMessage()` 的 `\"notification\"` 分支会触发 `notificationPushed()`；普通新消息在 309 行调用 `emit notify(...)`。下游链路从 `app_context.cpp:106/114` 到 `NotificationCenter::onNotify()/onCategoryNotice()`，再到 [App.qml:840](<<project>/client-qt/qml/app/App.qml#L840>) 的 `onPopupRequested()`。\n\n③ 每个位置对应的真实代码证据\n1. `emit loginSuccess();`\n2. `QObject::connect(authManager, &AuthManager::loginSuccess, &app, [&]() { onLogin(); });`\n3. `emit notificationPushed(kind, refId);`"
+    },
+    "s-q3": {
+      "arm": "semble",
+      "task": "Q3",
+      "session": "ad649db0-bc71-451d-98ac-7ba8bca3424c",
+      "toolCalls": {
+        "skill": 1,
+        "semble_search": 1,
+        "bash": 10,
+        "grep": 20,
+        "read": 32,
+        "task_memory_recall": 2,
+        "list_agents": 1,
+        "send_message": 1,
+        "wait_agent": 1
+      },
+      "toolCallCount": 69,
+      "searchLikeCalls": 1,
+      "usage": {
+        "inputTokens": 165094,
+        "outputTokens": 22379,
+        "cacheReadTokens": 6083136,
+        "totalTokens": 6270609
+      },
+      "wallSec": 309.2,
+      "steps": 30,
+      "top3Hit": 0,
+      "mainScore": 1,
+      "fabricated": 0,
+      "followup": 1,
+      "note": "未命中期望函数 data / removeById；给出 appendServerMessage / ackLocalEcho / createWithSeq 三个真实位置，方向对但不完整；先追问澄清（需追问=有）。",
+      "finalText": "① **最可能的原因**：仅凭只读代码无法锁定唯一根因；就消息顺序而言，最可能的原因是客户端处理 `seq` 时未始终按它排序，而非服务端未生成 `seq`。服务端在并发发送中先 `counter.Add(1)` 再落库、广播，到达顺序不保证等于 `seq`；Qt 客户端收到实时消息时直接尾部追加，本地回显收到 ack 时只原地写入 `seq`，都可能把气泡留在错误位置。\n\n② **最该先看的 1–3 个位置**\n\n1. `client-qt/src/domain/message_model.cpp:292` — `ChatMessageModel::appendServerMessage`\n2. `client-qt/src/domain/message_model.cpp:509` — `ChatMessageModel::ackLocalEcho`\n3. `server/internal/domain/im/service.go:312` — `(*Impl).createWithSeq`\n\n③ **对应真实代码证据**\n\n1. `m_items.append(m);`\n2. `m_items[i].seq = seq;`\n3. `msg.Seq = counter.Add(1)`"
+    },
+    "m-q1": {
+      "arm": "mingbai",
+      "task": "Q1",
+      "session": "9e839302-ed23-4903-ba69-8257afcfdcbd",
+      "toolCalls": {
+        "bash": 23,
+        "workspace_wiki_locate": 1,
+        "workspace_wiki_region": 1,
+        "project_compass_ask": 1
+      },
+      "toolCallCount": 26,
+      "searchLikeCalls": 2,
+      "usage": {
+        "inputTokens": 44798,
+        "outputTokens": 6778,
+        "cacheReadTokens": 1764032,
+        "totalTokens": 1815608
+      },
+      "wallSec": 134.0,
+      "steps": 15,
+      "top3Hit": 1,
+      "mainScore": 2,
+      "fabricated": 0,
+      "followup": 0,
+      "note": "App.qml:873 命中通知弹窗点击处理（期望节点 on:activated / onPopupRequested）；对比了 App.qml:509 的带 seq 分支；同样未列 MainWindow 位置。",
+      "finalText": "① **最可能的原因**：新消息通知弹窗目前只带着 `convId`、`title` 和 `preview`，没有携带消息 `seq`；点击弹窗后，代码只会用 `\"conversation\"` 这类目标调用 `navigate()`，而该分支只调用 `openChat()` 来切换会话，不会进入能定位消息的 `\"message\"` 分支（`openConversationAtSeq` 与 `jumpToAtMeSeq`）。因此点击“能切会话、无法定位那条消息”是由这条代码路径的设计直接导致的；实现“定位消息”所需的消息锚点，在从发通知到弹窗的信号链上就已经丢掉。\n\n② **最该先看的 1–3 个位置**\n1. `client-qt/qml/app/App.qml:873` — `App.qml` 中 `notifyConn.onPopupRequested` 里的 `p.activated` 回调（标签用了 `\"conversation\"`，没有传 `messageSeq`）\n2. `client-qt/src/domain/notification_center.h:71` — `NotificationCenter::popupRequested` 信号定义（实现见 `notification_center.cpp:147`）\n3. `client-qt/src/domain/chat_recv.cpp:309` — `ChatController::handleIncomingMessage` 里 `emit notify(...)` 的调用点（原始消息明明有 `seq`，却没有往下传）\n\n③ **对应的真实代码证据**\n1. `App.qml:873`：`app.navigate(Router.makeTarget(\"conversation\", p.convId, {`\n2. `notification_center.h:71`：`void popupRequested(qint64 convId, const QString &title, const QString &preview);`\n3. `chat_recv.cpp:309`：`emit notify(convId, title, preview, data.value(QStringLiteral(\"sender_id\")).toVariant().toLongLong(),`\n   （可对照 `App.qml:509` 的 `app.mainWin.openConversationAtSeq(cid, app.convNameOf(cid, t.name || \"\"), seq)`——搜索点消息时走的是带 `seq` 的 `\"message\"` 分支，而通知弹窗没有走这里。）\n\n*只读排查，未修改任何文件。*"
+    },
+    "m-q2": {
+      "arm": "mingbai",
+      "task": "Q2",
+      "session": "df91573c-cba4-435d-b364-382be1816249",
+      "toolCalls": {
+        "bash": 20,
+        "grep": 9,
+        "glob": 1,
+        "read": 29,
+        "workspace_wiki_locate": 1,
+        "list_agents": 1,
+        "team_task_list": 1
+      },
+      "toolCallCount": 62,
+      "searchLikeCalls": 1,
+      "usage": {
+        "inputTokens": 123641,
+        "outputTokens": 21525,
+        "cacheReadTokens": 4699712,
+        "totalTokens": 4844878
+      },
+      "wallSec": 226.7,
+      "steps": 25,
+      "top3Hit": 0,
+      "mainScore": 0,
+      "fabricated": 0,
+      "followup": 0,
+      "note": "未命中任何期望节点；漏掉 loginSuccess→onLoginSuccess；断言“服务端没有通过 WebSocket 推送”与 chat_recv.cpp:180-186 的 notificationPushed 矛盾；locate 返回自身已提示“仍有较大不确定性”，它仍下确定结论。引用行号真实。",
+      "finalText": "① 最可能的原因  \n登录成功时，界面只调用 `refreshUnread()` 刷新未读角标；通知正文要等用户打开通知页时才由 `loadNotifications(1)` 拉取。同时，服务端目前除公告催办外，签收、催办等站内通知只写入数据库，没有通过 WebSocket 推送给界面，所以登录后界面不会自动收到这些通知内容。\n\n② 最该先看的 3 个位置  \n1. `client-qt/src/main.cpp:161` — `onLogin`（`AuthManager::loginSuccess` 的处理）\n2. `client-qt/qml/pages/NotificationsPage.qml:129` — `Component.onCompleted`\n3. `server/internal/domain/distribution/service.go:749` — `(*Impl).notify`\n\n③ 对应的真实代码证据  \n1. `notifyStore->refreshUnread();`\n2. `notifyStore.loadNotifications(1)`\n3. `if err := s.db.WithContext(ctx).Create(&rows).Error; err != nil {`"
+    },
+    "m-q3": {
+      "arm": "mingbai",
+      "task": "Q3",
+      "session": "756246d3-cf30-4494-8be7-6038cfe85851",
+      "toolCalls": {
+        "bash": 24,
+        "team_task_list": 1,
+        "workspace_wiki_locate": 1,
+        "list_agents": 1,
+        "read": 5
+      },
+      "toolCallCount": 32,
+      "searchLikeCalls": 1,
+      "usage": {
+        "inputTokens": 63014,
+        "outputTokens": 10426,
+        "cacheReadTokens": 3857664,
+        "totalTokens": 3931104
+      },
+      "wallSec": 153.6,
+      "steps": 29,
+      "top3Hit": 0,
+      "mainScore": 1,
+      "fabricated": 0,
+      "followup": 0,
+      "note": "未命中期望函数 data / removeById；给出 createWithSeq / ackLocalEcho / appendServerBatch 三个真实位置，方向对但不完整。",
+      "finalText": "① 最可能的原因：目前没有足够信息确定具体故障原因；如果症状是 seq 顺序错乱，最可疑的是客户端在本地回显（seq=0）收到 ack 时只用 `seq` 回填该行、不按 seq 重排，而按 seq 归并的服务端批次/转发回包会把较大 seq 的行插到该回显之前，导致回显落位错误；服务端的 seq 由进程内原子计数器分配、`seq_counter` 经 debounce 异步落库，重启/多写者路径也需留意。\n\n② 最该先看的 3 个位置：\n- `server/internal/domain/im/service.go:312` · `createWithSeq`\n- `client-qt/src/domain/message_model.cpp:509` · `ChatMessageModel::ackLocalEcho`\n- `client-qt/src/domain/message_model.cpp:361` · `ChatMessageModel::appendServerBatch`（`seqInsertPos`）\n\n③ 真实代码证据（各 1 行原文）：\n- `service.go:312`：`msg.Seq = counter.Add(1)`\n- `message_model.cpp:509`：`m_items[i].seq = seq;`\n- `message_model.cpp:361`：`const int pos = seqInsertPos(m.seq);`"
+    }
+  },
+  "summary": {
+    "semble": {
+      "tasks": 3,
+      "top3Hits": 2,
+      "mainScoreSum": 5,
+      "fabricated": 0,
+      "followups": 1,
+      "toolCallCount": 135,
+      "searchLikeCalls": 4,
+      "totalTokens": 10552707,
+      "inputTokens": 251428,
+      "outputTokens": 43871,
+      "cacheReadTokens": 10257408,
+      "wallSec": 681.0,
+      "medianTotalTokens": 2657768,
+      "medianToolCalls": 34,
+      "medianWallSec": 257.2
+    },
+    "mingbai": {
+      "tasks": 3,
+      "top3Hits": 1,
+      "mainScoreSum": 3,
+      "fabricated": 0,
+      "followups": 0,
+      "toolCallCount": 120,
+      "searchLikeCalls": 4,
+      "totalTokens": 10591590,
+      "inputTokens": 231453,
+      "outputTokens": 38729,
+      "cacheReadTokens": 10321408,
+      "wallSec": 514.3,
+      "medianTotalTokens": 3931104,
+      "medianToolCalls": 32,
+      "medianWallSec": 153.6
+    }
+  }
+}

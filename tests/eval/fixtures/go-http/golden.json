@@ -1,0 +1,8 @@
+{
+  "projectId": "fixture-go-http",
+  "questions": [
+    { "id": "go-main-load", "prompt": "启动入口 main 初始化了哪个 store 函数？", "expectedNodes": [{ "file": "main.go", "symbol": "main" }, { "file": "store/store.go", "symbol": "Load" }], "expectedPaths": [{ "from": "main", "to": "Load", "maxDepth": 2 }], "noise": [] },
+    { "id": "js-fetch-todo", "prompt": "网页加载 todo 列表调用了哪个 HTTP 路由？", "expectedNodes": [{ "file": "web/app.js", "symbol": "loadTodos" }, { "file": "", "symbol": "ANY /todos" }], "expectedPaths": [{ "from": "loadTodos", "to": "ANY /todos", "maxDepth": 1, "anyConfidence": true }], "noise": [] },
+    { "id": "go-main-route", "prompt": "启动入口 main 声明了哪个 HTTP 路由？", "expectedNodes": [{ "file": "main.go", "symbol": "main" }, { "file": "", "symbol": "ANY /todos" }], "expectedPaths": [{ "from": "main", "to": "ANY /todos", "maxDepth": 1 }], "noise": [] }
+  ]
+}

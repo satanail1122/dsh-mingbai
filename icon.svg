@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mb3-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563EB"/>
+      <stop offset="0.45" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="mb3-map" x1="16" y1="14" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="mb3-pin" x1="35" y1="19" x2="47" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="mb3-tail" x1="0" y1="4" x2="10" y2="18" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#C7D2FE"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#mb3-bg)"/>
+  <path d="M16 18A4 4 0 0 1 20 14H42A4 4 0 0 1 46 18V46A4 4 0 0 1 42 50H20A4 4 0 0 1 16 46Z" fill="url(#mb3-map)"/>
+  <path d="M26 14V50M36 14V50" stroke="#BFDBFE" stroke-width="2"/>
+  <path d="M20 44L26 36L33 40L41 34" stroke="#0E7490" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="26" cy="36" r="2.4" fill="#0E7490"/>
+  <circle cx="33" cy="40" r="2.4" fill="#0E7490"/>
+  <path d="M41 19c-3.2 0-5.8 2.6-5.8 5.8c0 4.2 5.8 9.2 5.8 9.2s5.8-5 5.8-9.2c0-3.2-2.6-5.8-5.8-5.8Z" fill="url(#mb3-pin)"/>
+  <circle cx="41" cy="24.8" r="2.2" fill="#FFFFFF"/>
+  <g transform="translate(46.5 45) scale(0.8) rotate(-12 10 10)">
+    <path d="M10 10C8 6 4.5 4 0.8 4.4C3.2 7.6 6.4 9.6 10 10Z" fill="url(#mb3-tail)"/>
+    <path d="M10 10C12 6 15.5 4 19.2 4.4C16.8 7.6 13.6 9.6 10 10Z" fill="url(#mb3-tail)"/>
+    <path d="M9.2 9.5C9.6 12.5 9.6 15 9 18L11 18C10.6 15 10.6 12.5 10.8 9.5Z" fill="url(#mb3-tail)"/>
+    <path d="M10 10C12 6 15.5 4 19.2 4.4C16.8 7.6 13.6 9.6 10 10ZM9.2 9.5C9.6 12.5 9.6 15 9 18L11 18C10.6 15 10.6 12.5 10.8 9.5Z" fill="#4C1D95" opacity="0.16"/>
+    <path d="M0.8 4.4C4.5 4 8 6 10 10C12 6 15.5 4 19.2 4.4" stroke="#FFFFFF" stroke-width="0.9" opacity="0.85" stroke-linecap="round"/>
+  </g>
+</svg>

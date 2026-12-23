@@ -1,0 +1,24 @@
+{
+  "dataset": "dataset-b",
+  "label": "zh-bge-ranked",
+  "modelName": "<models>/distill/models/semble-zh-bge-16M-int8",
+  "cache": "<models>/data/semble-index-semble-zh-bge",
+  "maps": "/tmp/mingbai-semantic-maps",
+  "languages": {
+    "zh": {
+      "n": 110,
+      "errors": 0,
+      "metrics": {
+        "ndcg10_graded": 0.2563,
+        "ndcg10_binary": 0.1466,
+        "mrr_graded": 0.2508,
+        "recall10_graded": 0.4015,
+        "file_mrr": 0.4048,
+        "file_hit5": 0.5818
+      },
+      "sec": 19.8
+    }
+  },
+  "startedAt": "2026-12-20T09:25:57.582Z",
+  "finishedAt": "2026-12-20T09:26:17.364Z"
+}
