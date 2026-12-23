@@ -18,9 +18,13 @@
   "keywords": [
     "deepseek-harness",
     "dsh-plugin",
+    "dsh-plugin-market",
     "code-map",
     "repo-wiki",
-    "mingbai"
+    "mingbai",
+    "code-search",
+    "semantic-search",
+    "embeddings"
   ],
   "exports": {
     ".": "./index.js",
@@ -40,6 +44,7 @@
     "docs",
     "icon.svg",
     "README.md",
+    "README.en.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md"
   ],
