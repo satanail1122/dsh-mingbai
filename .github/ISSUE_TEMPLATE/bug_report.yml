@@ -1,0 +1,49 @@
+name: 🐛 问题报告 / Bug report
+about: 报告一个 bug 或不符合预期的行为
+labels: bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量具体，方便复现。/ Thanks for reporting — the more specific, the easier to reproduce.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么 / What happened
+      description: 现象是什么？最好带上你在「明白」界面或 DSH 对话里的操作。
+      placeholder: 例如：点新消息通知弹窗后没有跳到对应会话。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望是什么 / Expected
+      description: 你本来期待看到什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 打开「明白」→ 选择项目 X
+        2. 点「开始建立地图」
+        3. ...
+  - type: input
+    id: project-type
+    attributes:
+      label: 涉及的项目类型 / Project type
+      description: 出问题的项目大概是什么（不用贴源码）。
+      placeholder: 例如 Qt/C++ 桌面客户端、Go 服务端、TypeScript 前端……
+  - type: input
+    id: versions
+    attributes:
+      label: 版本 / Versions
+      description: DSH 版本、Node 版本、明白插件版本。
+      placeholder: DSH 0.3.0-rc.4 · Node 24.x · dsh-mingbai 1.0.0
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关输出 / Relevant output
+      description: 界面提示、地图卡片数字、控制台报错等。可粘贴，会自动按代码块处理。
+      render: shell

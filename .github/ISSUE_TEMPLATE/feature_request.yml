@@ -1,0 +1,43 @@
+name: ✨ 功能建议 / Feature request
+about: 提议一个新能力或改进
+labels: enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        说说你想解决的问题，而不只是想要的功能。/ Describe the problem you want to solve, not just the feature.
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么 / The problem
+      description: 现在哪里不够用？用大白话讲你的场景。
+      placeholder: 例如：我在一个很大的 Java 后端项目里，定位经常找不到候选……
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 你设想的方案 / Proposed solution
+      description: 你希望它怎么工作（可留空，一起讨论）。
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 替代方案 / Alternatives
+      description: 有没有别的做法也能解决？
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及方面 / Area
+      options:
+        - 代码地图 / 解析
+        - 语义检索 / 模型
+        - AI 说明 / 卡片
+        - 界面 / 体验
+        - Agent 工具
+        - 文档
+        - 其他
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充信息 / Additional context
+      description: 项目类型、规模、你测过的数据等。
