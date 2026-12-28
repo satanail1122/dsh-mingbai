@@ -103,6 +103,10 @@ node tests/eval/myim/score.mjs    # 金标评测（需本机已有对应地图�
 - `models/`：随包中文语义检索模型（模型卡见目录内 README，训练与评测口径如实标注）
 - `tests/`：自动测试与评测题册；`docs/`：设计与评测记录
 
+## 更新日志
+
+版本变更记录见 [CHANGELOG.md](CHANGELOG.md)。当前版本 1.1.0：纯 Node 毫秒级检索（不再依赖 Python）、多语言深度图扩展、活文档 Wiki 与 Git diff 精准增量更新。
+
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。第三方组件许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

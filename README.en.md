@@ -103,6 +103,10 @@ Layout:
 - `models/`: bundled Chinese semantic model (model card in its README, with an honest evaluation scope)
 - `tests/`: automated tests and eval sets; `docs/`: design and evaluation records
 
+## Changelog
+
+Release notes live in [CHANGELOG.md](CHANGELOG.md) (Chinese-first). Current 1.1.0: pure-Node millisecond retrieval (no Python required), broader multi-language call graph, living-doc Wiki with precise Git-diff staleness tracking.
+
 ## Contributing
 
 One person can only do so much — contributions are very welcome. Public repo means anyone can **fork + Pull Request** without asking:
