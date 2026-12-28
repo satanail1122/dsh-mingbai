@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Icon, Spinner } from './icons.jsx'
 import { renderMarkdown } from './markdown.js'
+import { hydrateMermaidBlocks } from './mermaid-view.jsx'
 import { apiFetch, copyText, formatDate } from './utils.js'
 
 const PAGE_KINDS = { overview: '项目总览', architecture: '整体架构', workflow: '关键业务流程', module: '模块说明', 'owner-overview': '一分钟了解', 'owner-guide': '能做什么、怎么用', 'owner-changes': '想改效果会动哪里', 'owner-cautions': '需要留意的地方' }
@@ -123,9 +124,14 @@ export function AiWorkspace({ view, projectId, state, navigate, t, showToast }) 
   const isDocs = !isCards
   const belongsToView = (page) => isCards ? false : isOwner ? String(page.kind).startsWith('owner-') : !String(page.kind).startsWith('owner-')
   const [status, setStatus] = useState(null)
-  const [data, setData] = useState({ pages: [], cards: [] })
+  const [data, setData] = useState({ pages: [], cards: [], relations: [], proposals: [] })
   const [error, setError] = useState(null)
   const [dialog, setDialog] = useState(null)
+  const [planDialog, setPlanDialog] = useState(null)
+  const [planYaml, setPlanYaml] = useState('')
+  const [showRelations, setShowRelations] = useState(false)
+  const [relForm, setRelForm] = useState({ fromModule: '', toModule: '', kind: 'depends_on', reason: '' })
+  const [showProposals, setShowProposals] = useState(false)
   const [activePageId, setActivePageId] = useState(null)
   const [activeCardId, setActiveCardId] = useState(null)
   const [query, setQuery] = useState('')
@@ -137,6 +143,7 @@ export function AiWorkspace({ view, projectId, state, navigate, t, showToast }) 
   const [exportConfirm, setExportConfirm] = useState(false)
   const alive = useRef(true)
   const idleSig = useRef('')
+  const markdownRef = useRef(null)
   const load = useCallback(async () => {
     try {
       const [s, d] = await Promise.all([apiFetch(`/ai/status?projectId=${encodeURIComponent(projectId)}`), apiFetch(`/ai/data?projectId=${encodeURIComponent(projectId)}`)])
@@ -197,7 +204,73 @@ export function AiWorkspace({ view, projectId, state, navigate, t, showToast }) 
     }
     return markdown
   }, [page])
-  const rendered = useMemo(() => page ? renderMarkdown({ markdown: displayMarkdown, links: [] }, { copyLabel: t('copyCode'), mermaidNote: t('mermaidSource'), imageUnavailable: t('imageUnavailable') }) : { html: '' }, [page, displayMarkdown, t])
+  const rendered = useMemo(() => page ? renderMarkdown({ markdown: displayMarkdown, links: [] }, { copyLabel: t('copyCode'), mermaidNote: '离线架构图 · 可点节点跳源码', imageUnavailable: t('imageUnavailable') }) : { html: '' }, [page, displayMarkdown, t])
+  useEffect(() => {
+    if (!markdownRef.current || !rendered.html) return
+    void hydrateMermaidBlocks(markdownRef.current, { snapshot: state?.snapshot, projectId, navigate })
+  }, [rendered.html, state?.snapshot, projectId, navigate])
+  const orderedPages = useMemo(() => {
+    const ids = new Set(docPages.map((p) => p.id))
+    const roots = docPages.filter((p) => !p.parentId || !ids.has(p.parentId))
+    const childrenMap = new Map()
+    for (const p of docPages) {
+      if (p.parentId && ids.has(p.parentId)) {
+        if (!childrenMap.has(p.parentId)) childrenMap.set(p.parentId, [])
+        childrenMap.get(p.parentId).push(p)
+      }
+    }
+    const flat = []
+    for (const r of roots) {
+      flat.push({ page: r, depth: 0 })
+      for (const c of childrenMap.get(r.id) || []) flat.push({ page: c, depth: 1 })
+    }
+    return flat
+  }, [docPages])
+  const pendingProposals = Array.isArray(data.proposals) ? data.proposals : []
+  const relations = Array.isArray(data.relations) ? data.relations : []
+  async function openPlanEditor() {
+    try {
+      const info = await action(projectId, { action: 'getPlan' })
+      setPlanYaml(info.yaml || '')
+      setPlanDialog(info)
+    } catch (err) { showToast(err.message) }
+  }
+  async function savePlanNow() {
+    try {
+      await action(projectId, { action: 'savePlan', yaml: planYaml })
+      setPlanDialog(null)
+      showToast('已保存 Wiki 生成规划（mingbai.plan.yaml）')
+    } catch (err) { showToast(err.message) }
+  }
+  async function resetGitBaseline() {
+    try {
+      await action(projectId, { action: 'resetBaseline' })
+      await load()
+      showToast('已将增量更新基线重设到当前 HEAD')
+    } catch (err) { showToast(err.message) }
+  }
+  async function addRelationNow() {
+    try {
+      await action(projectId, { action: 'linkRelation', ...relForm })
+      setRelForm({ fromModule: '', toModule: '', kind: 'depends_on', reason: '' })
+      await load()
+      showToast('已添加模块关系')
+    } catch (err) { showToast(err.message) }
+  }
+  async function removeRelationNow(rel) {
+    try {
+      await action(projectId, { action: 'unlinkRelation', fromModule: rel.fromModule, toModule: rel.toModule, kind: rel.kind })
+      await load()
+      showToast('已移除模块关系')
+    } catch (err) { showToast(err.message) }
+  }
+  async function handleProposal(proposalId, verb) {
+    try {
+      await action(projectId, { action: verb === 'approve' ? 'approveProposal' : 'rejectProposal', proposalId })
+      await load()
+      showToast(verb === 'approve' ? '已批准入库（保留版本历史）' : '已忽略该建议')
+    } catch (err) { showToast(err.message) }
+  }
   const filteredCards = data.cards.filter((item) => {
     if (typeFilter !== 'all' && item.type !== typeFilter) return false
     const q = query.trim().toLocaleLowerCase()
@@ -244,6 +317,9 @@ export function AiWorkspace({ view, projectId, state, navigate, t, showToast }) 
           <p className="dsw-wiki-page-lead">{isOwner ? t('aiOwnerLead') : isDocs ? t('aiDocsLead') : t('aiCardsLead')}</p>
         </div>
         <div className="dsw-ai-hero-actions">
+          {pendingProposals.length > 0 && <button type="button" className="dsw-wiki-btn is-accent-pill" onClick={() => setShowProposals((v) => !v)}><Icon name="spark" size={14} />待审建议（{pendingProposals.length}）</button>}
+          <button type="button" className="dsw-wiki-btn" onClick={() => void openPlanEditor()}><Icon name="file" size={14} />生成规划</button>
+          <button type="button" className="dsw-wiki-btn" onClick={() => setShowRelations((v) => !v)}><Icon name="layers" size={14} />模块关系（{relations.length}）</button>
           {hasContent && <button type="button" className="dsw-wiki-btn" disabled={running} onClick={() => setExportConfirm(true)}><Icon name="download" size={14} />{t('aiExport')}</button>}
           <button type="button" className="dsw-wiki-btn" disabled={running} onClick={() => setImportConfirm(true)}><Icon name="upload" size={14} />{t('aiImport')}</button>
           {hasContent && <button type="button" className="dsw-wiki-btn is-primary" disabled={running} onClick={() => setDialog('update')}><Icon name="refresh" size={14} />{t('aiUpdate')}</button>}
@@ -252,7 +328,40 @@ export function AiWorkspace({ view, projectId, state, navigate, t, showToast }) 
       </div>
       {error && <div className="dsw-wiki-notice is-warning"><h3><Icon name="warning" size={15} />{error}</h3></div>}
       <AiJobBar status={status} running={running} onControl={control} t={t} />
-      {status?.possibleStale && !running && <div className="dsw-wiki-banner is-warning" role="status"><Icon name="warning" size={15} /><span>项目文件有变化，这份说明可能有点旧：预计影响 {status.stalePages} 篇说明、{status.staleCards} 条注意事项。你的目标、笔记和人工修订不会被覆盖。</span><button type="button" className="dsw-wiki-btn is-small" onClick={() => setDialog('update')}>更新我的说明</button></div>}
+      {status?.possibleStale && !running && <div className="dsw-wiki-banner is-warning" role="status"><Icon name="warning" size={15} /><span>{status?.git?.isGit && status.git.baselineCommit ? `Git 检测到 ${status.git.changedCount || 0} 个文件变更（落后 ${status.git.commitsBehind || 0} 次提交）：` : '项目文件有变化：'}预计影响 {status.stalePages} 篇说明、{status.staleCards} 条注意事项。你的目标、笔记和人工修订不会被覆盖。</span><button type="button" className="dsw-wiki-btn is-small" onClick={() => setDialog('update')}>精准增量更新</button>{status?.git?.isGit && <button type="button" className="dsw-wiki-btn is-small" onClick={() => void resetGitBaseline()}>重设基线到 HEAD</button>}</div>}
+      {showProposals && (
+        <section className="dsw-ai-drawer" aria-label="编程助手待审知识建议">
+          <div className="dsw-ai-drawer-head"><strong>编程助手待审建议（{pendingProposals.length}）</strong><small>助手只提交草稿，需你批准后才会写入正式 Wiki 或知识卡片。</small><button type="button" className="dsw-wiki-icon-btn" onClick={() => setShowProposals(false)} aria-label="关闭"><Icon name="close" size={15} /></button></div>
+          {pendingProposals.length === 0 ? <p className="dsw-wiki-muted">暂无待审建议。</p> : <div className="dsw-ai-proposal-list">{pendingProposals.map((prop) => (
+            <article key={prop.id} className="dsw-ai-proposal-item">
+              <div className="dsw-ai-proposal-top"><span className="dsw-ai-badge">{prop.targetKind === 'relation' ? '模块关系' : prop.targetKind === 'page_patch' ? '文档补丁' : (CARD_TYPES[prop.cardType] || '知识卡片')}</span><strong>{prop.title}</strong><small>{formatDate(prop.createdAt)}</small></div>
+              <p>{prop.summary}</p>
+              {prop.rationale && <p className="dsw-wiki-fineprint">理由：{prop.rationale}</p>}
+              {prop.points?.length > 0 && <ul>{prop.points.map((pt, i) => <li key={i}>{pt}</li>)}</ul>}
+              <Citations citations={prop.citations} navigate={navigate} projectId={projectId} t={t} max={6} />
+              <div className="dsw-ai-proposal-actions">
+                <button type="button" className="dsw-wiki-btn is-small is-primary" onClick={() => void handleProposal(prop.id, 'approve')}><Icon name="check" size={13} />批准入库</button>
+                <button type="button" className="dsw-wiki-btn is-small" onClick={() => void handleProposal(prop.id, 'reject')}><Icon name="close" size={13} />忽略</button>
+              </div>
+            </article>
+          ))}</div>}
+        </section>
+      )}
+      {showRelations && (
+        <section className="dsw-ai-drawer" aria-label="模块依赖与关联关系">
+          <div className="dsw-ai-drawer-head"><strong>模块知识关系网（{relations.length}）</strong><small>由深度地图自动初始化，可手工补充业务关联与说明。</small><button type="button" className="dsw-wiki-icon-btn" onClick={() => setShowRelations(false)} aria-label="关闭"><Icon name="close" size={15} /></button></div>
+          <div className="dsw-ai-rel-form">
+            <input value={relForm.fromModule} onChange={(e) => setRelForm({ ...relForm, fromModule: e.target.value })} placeholder="源模块（如 src/api）" />
+            <select value={relForm.kind} onChange={(e) => setRelForm({ ...relForm, kind: e.target.value })}><option value="depends_on">depends_on（依赖）</option><option value="related_to">related_to（关联）</option></select>
+            <input value={relForm.toModule} onChange={(e) => setRelForm({ ...relForm, toModule: e.target.value })} placeholder="目标模块（如 lib/store）" />
+            <input value={relForm.reason} onChange={(e) => setRelForm({ ...relForm, reason: e.target.value })} placeholder="说明（可选）" />
+            <button type="button" className="dsw-wiki-btn is-small is-primary" disabled={!relForm.fromModule.trim() || !relForm.toModule.trim()} onClick={() => void addRelationNow()}>添加关系</button>
+          </div>
+          {relations.length > 0 && <ul className="dsw-ai-rel-list">{relations.map((r, i) => (
+            <li key={`${r.fromModule}-${r.toModule}-${r.kind}-${i}`}><code>{r.fromModule}</code><span className="dsw-ai-badge">{r.kind}</span><code>{r.toModule}</code><small>{r.reason || ''}</small><button type="button" className="dsw-wiki-link-btn" onClick={() => void removeRelationNow(r)}>移除</button></li>
+          ))}</ul>}
+        </section>
+      )}
       {status && !status.availability?.available && viewEmpty && (
         <div className="dsw-wiki-empty-inline"><Icon name="spark" size={24} /><div><strong>{t('aiModelUnavailable')}</strong><p>{status.availability?.reason}</p></div></div>
       )}
@@ -268,7 +377,7 @@ export function AiWorkspace({ view, projectId, state, navigate, t, showToast }) 
         <div className="dsw-ai-doc-layout">
           <nav className="dsw-ai-doc-nav" aria-label={t('aiDocs')}>
             <span className="dsw-ai-nav-caption">{docPages.length} {t('aiPages')}</span>
-            {docPages.map((item) => <button type="button" key={item.id} className={item.id === page?.id ? 'is-active' : ''} onClick={() => { setActivePageId(item.id); setEditing(null) }}><span><Icon name={item.kind === 'owner-overview' || item.kind === 'overview' ? 'home' : item.kind === 'owner-changes' ? 'target' : item.kind === 'owner-cautions' ? 'warning' : item.kind === 'owner-guide' ? 'book' : item.kind === 'architecture' ? 'layers' : item.kind === 'workflow' ? 'flow' : 'module'} size={15} /></span><div><strong>{item.title}</strong><small>{PAGE_KINDS[item.kind] || item.kind}{item.origin === 'manual' ? ' · 人工修订' : ''}</small></div></button>)}
+            {orderedPages.map(({ page: item, depth }) => <button type="button" key={item.id} className={`${item.id === page?.id ? 'is-active' : ''} ${depth > 0 ? 'is-child' : ''}`.trim()} onClick={() => { setActivePageId(item.id); setEditing(null) }}><span><Icon name={item.kind === 'owner-overview' || item.kind === 'overview' ? 'home' : item.kind === 'owner-changes' ? 'target' : item.kind === 'owner-cautions' ? 'warning' : item.kind === 'owner-guide' ? 'book' : item.kind === 'architecture' ? 'layers' : item.kind === 'workflow' ? 'flow' : 'module'} size={15} /></span><div><strong>{item.title}</strong><small>{PAGE_KINDS[item.kind] || item.kind}{item.origin === 'manual' ? ' · 人工修订' : ''}</small></div></button>)}
           </nav>
           <article className="dsw-ai-doc-reader">
             {page && (!editing ? (
@@ -277,7 +386,7 @@ export function AiWorkspace({ view, projectId, state, navigate, t, showToast }) 
                 {page.needsReview && <div className="dsw-wiki-notice is-warning"><h3><Icon name="warning" size={15} />{t('aiNeedsReview')}</h3><p>{t('aiNoCitations')}</p></div>}
                 {page.summary && <p className="dsw-ai-summary">{page.summary}</p>}
                 <Citations citations={page.citations} navigate={navigate} projectId={projectId} t={t} max={16} />
-                <div className="dsw-wiki-markdown dsw-ai-markdown" dangerouslySetInnerHTML={{ __html: rendered.html }} />
+                <div ref={markdownRef} className="dsw-wiki-markdown dsw-ai-markdown" dangerouslySetInnerHTML={{ __html: rendered.html }} />
               </>
             ) : (
               <div className="dsw-ai-editor"><div className="dsw-ai-editor-head"><div><span className="dsw-wiki-page-kicker">{t('aiEditingPage')}</span><strong>{page.title}</strong></div><div><button type="button" className="dsw-wiki-btn is-small" onClick={() => setEditing(null)}>{t('cancel')}</button><button type="button" className="dsw-wiki-btn is-small is-primary" onClick={() => setPendingEdit(true)}>{t('save')}</button></div></div><label>{t('aiTitle')}<input value={editing.title} onChange={(event) => setEditing({ ...editing, title: event.target.value })} /></label><label>{t('aiSummary')}<input value={editing.summary} onChange={(event) => setEditing({ ...editing, summary: event.target.value })} /></label><label>{t('aiBody')}<textarea value={editing.markdown} onChange={(event) => setEditing({ ...editing, markdown: event.target.value })} /></label><p className="dsw-wiki-fineprint">{t('aiManualProtection')}</p></div>
@@ -310,6 +419,16 @@ export function AiWorkspace({ view, projectId, state, navigate, t, showToast }) 
       {importConfirm && <div className="dsw-ai-dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setImportConfirm(false) }}><div className="dsw-ai-confirm" role="dialog" aria-modal="true" aria-labelledby="dsw-ai-import-title"><span className="dsw-ai-empty-art"><Icon name="upload" size={24} /></span><h2 id="dsw-ai-import-title">{t('aiImportConfirmTitle')}</h2><p>{t('aiImportConfirmText')}</p><div className="dsw-ai-dialog-actions"><button type="button" className="dsw-wiki-btn" onClick={() => setImportConfirm(false)}>{t('cancel')}</button><button type="button" className="dsw-wiki-btn is-primary" onClick={importNow}>{t('aiImportConfirm')}</button></div></div></div>}
       {restoreConfirm && <div className="dsw-ai-dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setRestoreConfirm(null) }}><div className="dsw-ai-confirm" role="dialog" aria-modal="true"><span className="dsw-ai-empty-art"><Icon name="refresh" size={24} /></span><h2>{t('aiRestoreConfirmTitle')}</h2><p>{t('aiRestoreConfirmText')}</p><div className="dsw-ai-dialog-actions"><button type="button" className="dsw-wiki-btn" onClick={() => setRestoreConfirm(null)}>{t('cancel')}</button><button type="button" className="dsw-wiki-btn is-primary" onClick={doRestore}>{t('aiRestoreConfirm')}</button></div></div></div>}
       {exportConfirm && <div className="dsw-ai-dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setExportConfirm(false) }}><div className="dsw-ai-confirm" role="dialog" aria-modal="true"><span className="dsw-ai-empty-art"><Icon name="download" size={24} /></span><h2>{t('aiExportConfirmTitle')}</h2><p>{t('aiExportConfirmText')}</p><div className="dsw-ai-dialog-actions"><button type="button" className="dsw-wiki-btn" onClick={() => setExportConfirm(false)}>{t('cancel')}</button><button type="button" className="dsw-wiki-btn is-primary" onClick={doExport}>{t('aiExportConfirm')}</button></div></div></div>}
+      {planDialog && (
+        <div className="dsw-ai-dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setPlanDialog(null) }}>
+          <div className="dsw-ai-dialog" role="dialog" aria-modal="true">
+            <div className="dsw-ai-dialog-head"><div><span className="dsw-wiki-page-kicker">MINGBAI.PLAN.YAML</span><h2>Wiki 生成规划与权威事实</h2></div><button type="button" className="dsw-wiki-icon-btn" onClick={() => setPlanDialog(null)} aria-label="关闭"><Icon name="close" size={18} /></button></div>
+            <p className="dsw-wiki-fineprint">保存在插件本地数据目录（不会写进项目仓库）。支持指定 focusModules、canonicalFacts、ignorePaths、authoringNotes 与自定义 outline。</p>
+            <textarea className="dsw-ai-plan-input" rows="14" value={planYaml} onChange={(e) => setPlanYaml(e.target.value)} />
+            <div className="dsw-ai-dialog-actions"><button type="button" className="dsw-wiki-btn" onClick={() => setPlanDialog(null)}>取消</button><button type="button" className="dsw-wiki-btn is-primary" onClick={() => void savePlanNow()}>保存规划</button></div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

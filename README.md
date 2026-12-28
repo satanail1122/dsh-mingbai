@@ -16,16 +16,15 @@
 
 ## 核心能力
 
-- **深度代码地图**（手动点「开始建立地图」才构建，打开页面不会自动跑）
-  - Tree-sitter 多语言：TS/JS、Python、Go、Java、Rust、C/C++、C#、Dart、Vue + QML 专用适配器
-  - 调用绑定：同文件/同包唯一声明；Go 按 `go.mod` 模块路径 + import 别名解析跨包调用；Qt `Q_OBJECT` 信号 / `Q_PROPERTY` / `Q_INVOKABLE` 与 QML `onXxx` 按唯一性桥接
-  - 字段水闸：查一个字段被谁读、谁写（`workspace_wiki_resources`）
-  - 契约缺口候选：信号没人接、字段只读没写者等 hint（`workspace_wiki_contracts`）
+- **深度代码地图**（手动点「开始建立地图」才构建，打开页面不会自动跑；SQLite WAL 模式 + 进度节流）
+  - Tree-sitter 多语言：TS/JS（含箭头函数/组件）、Python、Go、Java、Rust、C/C++、C#、Dart、Vue + QML 专用适配器
+  - 跨文件调用绑定：Go（`go.mod` + import 别名）、JS/TS（ES/CJS import + `tsconfig.json` `paths` 别名）、Python（绝对与相对 import）以及 Qt/QML 信号与 `Q_INVOKABLE` 桥接
+  - 字段水闸与多框架契约：查共享字段读写（`workspace_wiki_resources`）、HTTP 路由与前端 `fetch`（含 POST/PUT/DELETE 方法与路由分组、Spring/Axum/FastAPI/Gin）及配置键契约缺口（`workspace_wiki_contracts`）
   - 诚实原则：歧义与未解析保留为「缺口」，不伪装成已解析的边
-- **增量更新**：按内容哈希只重解析变化文件；建图后改了源码会提示「可能过期」，更新仍由你手动触发
-- **本地语义检索**：随包内置一个**中文增强**静态嵌入模型（`models/semble-zh-qwen3-soupe1hn2judge-512d-int8`，31 MB，从 Qwen3-Embedding-0.6B 以 Model2Vec 方法蒸馏 + LLM-judge 相关性标注训练）：中文查询自动使用它（实测中文 nDCG@10 较 blink-code +67%，英文持平；基于自建数据集与单一真实项目验证，泛化效果未测，见模型卡与 `docs/semantic-real-eval.md`），英文查询回退上游 `blink-code-16M-int8`。首次使用需本机有 `uvx`（Python 工具链）；模型可在设置或 UI 下拉切换
-- **Agent 工具面**：`workspace_wiki_locate` / `search_code` / `search_nodes` / `neighbors` / `impact` / `resources` / `contracts` / `region` / `related` / `verify_change` / `projects` 等，全部只读
-- **自动接管**：首次建图成功后，插件常驻注入「明白 · 自动使用规则」系统段，并向项目根 `AGENTS.md`（及 agent.md / project.md / 已存在的 CLAUDE.md）写入受管提醒块——块外内容不动，首次修改留 `.mingbai-before-map.bak`。删除项目资料时一并清除。可在设置里关闭（`autoRoute: false` 全局关闭）。
+- **毫秒级纯本地混合检索（零 Python/`uvx` 依赖）**：内置纯 Node.js Model2Vec 静态向量引擎直读随包 31 MB 中英统一模型（`models/semble-zh-qwen3-soupe1hn2judge-512d-int8`）+ SQLite FTS5 全文索引与 Int8 量化向量矩阵，建图时增量索引，热查询毫秒级响应且 100% 离线可用；仅当用户手配外部神经网络模型时才回退 `semble` CLI
+- **深度地图驱动的活文档 Wiki**：AI 说明书与知识卡片直接读取深度地图拓扑、核心节点、水闸与契约事实；支持全语法离线 Mermaid 架构图/时序图（点击图节点直跳源码）、分层目录树、模块关系网（`depends_on` / `related_to`）、`mingbai.plan.yaml` 生成规划，以及基于 Git commit diff 的精准增量更新（改动无关文件不误标旧）
+- **双受众模式 & 10 个高内聚 Agent 工具**：支持按项目切换「小白模式 / 开发者模式」；暴露 `workspace_wiki_locate` / `search_code` / `search_nodes` / `neighbors` / `resources` / `contracts` / `verify_change`（含历史回归预警 `pastRegressions`）/ `wiki` / `projects` 9 个只读查询工具，以及 1 个受控草稿提议工具 `workspace_wiki_propose_knowledge`（只写待审收件箱，绝不直接改正式文档，需用户在界面一键批准入库）
+- **自动接管与最小写盘**：首次建图成功后常驻注入「明白 · 自动使用规则」，默认只在项目根 `AGENTS.md` 写入受管提醒块（已有 `CLAUDE.md` / `agent.md` / `project.md` 时同步），删除项目资料时彻底删净空壳文件与残留备份。可在设置里关闭（`autoRoute: false`）。
 
 ## 安装
 
@@ -73,7 +72,7 @@ git clone https://github.com/satanail1122/dsh-mingbai.git
 
 明白对**你的项目目录**只做两件事，且都可一键撤销（「删除明白资料」）：
 
-1. 建图成功后向项目根 `AGENTS.md` / `agent.md` / `project.md` /（已存在的）`CLAUDE.md` 写入一段带标记的受管提醒块——块外内容不动，首次修改前备份 `.mingbai-before-map.bak`；
+1. 建图成功后默认只在项目根 `AGENTS.md` 写入一段带标记的受管提醒块（若仓库已有 `CLAUDE.md` / `agent.md` / `project.md` 才一并同步）——块外内容不动，首次修改前备份 `.mingbai-before-map.bak`，删除资料时清理干净空壳文件与残留备份；
 2. 只有你在 AI 页面点「导出」时，才写入项目内 `.dsh-workspace-wiki/`。
 
 地图、说明、笔记、语义缓存全部存插件数据目录，不写进仓库。RepoWiki 分析不向目标项目写缓存或报告。
@@ -84,14 +83,14 @@ git clone https://github.com/satanail1122/dsh-mingbai.git
 - Markdown 关闭原始 HTML；链接/图片来源经允许列表分类；危险协议被阻止；远程图片不自动加载。
 - RepoWiki 只做静态分析：结果不代表运行时行为；未解析调用、低置信度、截断都会在界面明示，没有已确认的边就不画猜测连接。
 - 敏感文件排除依赖路径/文件名规则，不是内容级密钥扫描——不要把密钥写进待分析的源码。
-- AI 生成内容可能出错，均带引用供复核；不提供团队同步、常驻 Git 自动更新、Mermaid/公式渲染。
+- AI 生成内容可能出错，均带引用供复核；Mermaid 架构图已实现全本地离线渲染（`securityLevel: 'strict'`，零外链），不提供团队云同步与后台常驻自动更新。
 
 ## 开发与验证
 
 ```sh
-pnpm install                      # 仅开发依赖（esbuild / markdown-it / react）
+pnpm install                      # 仅开发依赖（esbuild / markdown-it / mermaid / react）
 node scripts/build-client.mjs     # 重建 client.js（已提交产物）
-node --test tests/*.test.mjs      # 全量测试（122 项）
+node --test tests/*.test.mjs      # 全量测试（136 项）
 node tests/eval/myim/score.mjs    # 金标评测（需本机已有对应地图数据，否则跳过）
 ```
 

@@ -250,3 +250,39 @@ test('deleteProject purges the library entry, map DB, AI docs, notes and the man
   assert.equal(text.includes('MINGBAI-MAP'), false)
   assert.equal((await readFile(path.join(projectRoot, 'notes.ts'), 'utf8')).includes('keepMe'), true)
 })
+
+test('dual audience mode switches context and ticket wording, and tools resolve relative project paths against baseDir', async (t) => {
+  const { root, library, id } = await setup(t)
+  const { registerAiTools } = await import('../lib/ai-tools.js')
+  const { buildSyntaxMap } = await import('../lib/deep-map.js')
+  const { deepMapSummary } = await import('../lib/map-query.js')
+  const mapDir = path.join(root, 'maps')
+  await mkdir(mapDir, { recursive: true })
+  const dbPath = path.join(mapDir, `${id}.sqlite`)
+  await buildSyntaxMap({ snapshot: { files: [{ id: 'notes/a.ts', kind: 'source' }] }, getLines: async () => [{ number: 1, text: 'export function save() {}' }], dbPath })
+  const firstSummary = deepMapSummary(dbPath)
+  const secondSummary = deepMapSummary(dbPath)
+  assert.deepEqual(firstSummary, secondSummary)
+  assert.equal(firstSummary.nodes, 1)
+
+  library.updateProject(id, { audience: 'developer', goal: '优化接口延迟' })
+  assert.equal(library.profile(id).audience, 'developer')
+  const sections = new Map()
+  const systemPrompt = { section(def) { sections.set(def.name, def); return () => sections.delete(def.name) }, getSectionOrder: () => 1000 }
+  const agent = { session: { header: { cwd: path.join(root, 'notes') } }, ctx: { inject(_n, cb) { cb({ systemPrompt }) } } }
+  const ctx = { on() { return () => {} }, inject(_n, cb) { cb({ agents: { list: () => [agent] } }) } }
+  installPersonalContext(ctx, { library, baseDir: root, mapDir })
+  assert.match(sections.get('mingbai:auto-route').text(), /开发者模式/)
+  assert.doesNotMatch(sections.get('mingbai:auto-route').text(), /用户不是程序员/)
+
+  // Relative path in configured projects must resolve against baseDir in registerAiTools.
+  const tools = new Map()
+  const relLib = { list: () => [{ id: 'rel-proj', title: '相对项目', path: 'notes' }], profile: () => ({}) }
+  const toolCtx = {
+    agents: { currentInitiator: () => ({ cwd: path.join(root, 'notes', 'ui') }) },
+    tools: { register(def) { tools.set(def.name, def) } },
+  }
+  registerAiTools(toolCtx, { search: async () => [] }, ['rel-proj'], null, relLib, { mapDir, baseDir: root })
+  const res = JSON.parse((await tools.get('workspace_wiki_projects').execute()).text)
+  assert.equal(res.projects[0].current, true, 'cwd inside relative project path must be detected using baseDir')
+})

@@ -40,7 +40,7 @@ test('SQLite deep map persists facts, reports failures, and skips unchanged file
   assert.equal(second.stats.skipped, 3)
   assert.ok(second.stats.nodes >= 2, 'unchanged facts remain persisted')
   const db = openMapDatabase(dbPath)
-  assert.equal(db.prepare("SELECT value FROM meta WHERE key='schemaVersion'").get().value, '2')
+  assert.equal(db.prepare("SELECT value FROM meta WHERE key='schemaVersion'").get().value, '3')
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM edges WHERE kind='calls' AND confidence='resolved'").get().n, 1)
   assert.ok(db.prepare('SELECT COUNT(*) AS n FROM edges WHERE to_id IS NULL').get().n >= 1, 'unresolved call candidates must not masquerade as resolved edges')
   assert.ok(db.prepare("SELECT COUNT(*) AS n FROM gaps WHERE kind='unresolved_symbol'").get().n >= 1)

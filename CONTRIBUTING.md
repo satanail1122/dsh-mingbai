@@ -34,7 +34,7 @@ node scripts/build-client.mjs# 改过 src/client/ 后重建 client.js
 - **全本地、不上传源码**。静态分析、地图、语义索引都在本机数据目录完成。禁止新增把项目内容发往外部服务的调用（AI 生成是唯一例外，且只在用户显式点击后通过 DSH 的 `llm` 服务走当前模型）。
 - **写盘边界最小**。对「用户项目」只允许写带标记的受管提醒块（首次修改留 `.mingbai-before-map.bak`），以及用户主动「导出」时的 `.dsh-workspace-wiki/`。地图、说明、笔记一律存插件数据目录。
 - **诚实优先于好看**。歧义、未解析、低置信度、截断必须如实标为候选/缺口，**不许伪装成已解析的边或编造定位**。宁可说「不确定」。
-- **Agent 工具保持只读**。`workspace_wiki_*` 工具不得引入写操作、网络请求或任意文件读取。
+- **Agent 工具权限严格分级**。9 个查询类 `workspace_wiki_*` 工具保持纯只读，不得引入网络请求或任意文件读取；`workspace_wiki_propose_knowledge` 与 `workspace_wiki_verify_change(action=record_feedback)` 仅允许写插件本地数据目录的待审草稿箱与反馈表，绝不直接改动正式 Wiki 或项目源码。
 - **变更检测不自我触发**。明白自己写进项目的文件（提醒块等）不算「源码有更新」；改动这块逻辑要跑 `tests/stale-scope.test.mjs`。
 
 ## 最缺贡献的方向 / Where help is needed

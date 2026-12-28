@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { createRepoWiki } from '../lib/repowiki.js'
-import { installMapReminder, stripMapReminder } from '../lib/map-reminder.js'
+import { installMapReminder, removeMapReminder, stripMapReminder } from '../lib/map-reminder.js'
 
 async function setup(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'mingbai-stale-'))
@@ -73,4 +73,18 @@ test('change detection exposes a fingerprint version for silent re-baselining', 
   const { repo } = await setup(t)
   assert.equal(typeof repo.fingerprintVersion(), 'number')
   assert.ok(repo.fingerprintVersion() >= 2, 'the narrow fingerprint scope is version 2')
+})
+
+test('removeMapReminder deletes files created solely for the block and cleans backups while preserving user content', async (t) => {
+  const { root } = await setup(t)
+  await installMapReminder({ projectRoot: root, projectId: 'demo', title: 'Demo', revision: 'map-1', nodes: 3, edges: 4 })
+  // AGENTS.md was created solely by Mingbai; agent.md had user text.
+  assert.equal(stripMapReminder(await readFile(path.join(root, 'AGENTS.md'), 'utf8')), '')
+  await removeMapReminder({ projectRoot: root })
+  await assert.rejects(() => readFile(path.join(root, 'AGENTS.md'), 'utf8'), 'empty AGENTS.md should be unlinked')
+  await assert.rejects(() => readFile(path.join(root, 'AGENTS.md.mingbai-before-map.bak'), 'utf8'), 'backup should be cleaned up')
+  const kept = await readFile(path.join(root, 'agent.md'), 'utf8')
+  assert.match(kept, /改完要跑测试/)
+  assert.doesNotMatch(kept, /MINGBAI-MAP:BEGIN/)
+  await assert.rejects(() => readFile(path.join(root, 'agent.md.mingbai-before-map.bak'), 'utf8'), 'agent.md backup should also be cleaned up')
 })

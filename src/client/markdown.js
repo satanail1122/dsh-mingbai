@@ -105,11 +105,11 @@ md.renderer.rules.fence = (tokens, idx, options, env) => {
   const safeLang = lang.replace(/[^\w#+.-]/g, '')
   const label = lang ? md.utils.escapeHtml(lang) : 'text'
   const copy = md.utils.escapeHtml(env.copyLabel || '复制')
-  const note = lang.toLowerCase() === 'mermaid'
-    ? `<span class="dsw-wiki-code-note">${md.utils.escapeHtml(env.mermaidNote || '图表源码')}</span>`
-    : ''
+  if (lang.toLowerCase() === 'mermaid') {
+    return `<div class="dsw-wiki-code dsw-wiki-mermaid" data-wiki-mermaid><div class="dsw-wiki-code-head"><span class="dsw-wiki-code-lang">mermaid</span><span class="dsw-wiki-code-note">${md.utils.escapeHtml(env.mermaidNote || '离线架构图 · 可点节点跳源码')}</span><div class="dsw-wiki-mermaid-actions"><button type="button" class="dsw-wiki-copy" data-mermaid-toggle>查看源码</button><button type="button" class="dsw-wiki-copy" data-wiki-copy>${copy}</button></div></div><div class="dsw-wiki-mermaid-stage" data-mermaid-stage></div><pre class="dsw-wiki-mermaid-src"><code class="language-mermaid">${md.utils.escapeHtml(token.content)}</code></pre></div>`
+  }
   const cls = safeLang ? ` class="language-${safeLang}"` : ''
-  return `<div class="dsw-wiki-code"><div class="dsw-wiki-code-head"><span class="dsw-wiki-code-lang">${label}</span>${note}<button type="button" class="dsw-wiki-copy" data-wiki-copy>${copy}</button></div><pre><code${cls}>${md.utils.escapeHtml(token.content)}</code></pre></div>`
+  return `<div class="dsw-wiki-code"><div class="dsw-wiki-code-head"><span class="dsw-wiki-code-lang">${label}</span><button type="button" class="dsw-wiki-copy" data-wiki-copy>${copy}</button></div><pre><code${cls}>${md.utils.escapeHtml(token.content)}</code></pre></div>`
 }
 
 md.renderer.rules.table_open = () => '<div class="dsw-wiki-table-wrap"><table>'

@@ -101,7 +101,7 @@ export function MapMaintenance({ projectId, showToast }) {
         <div>
           <span className="dsw-wiki-page-kicker"><Icon name="map" size={14} />代码地图维护</span>
           <h2>{headline}</h2>
-          <p>地图只在你点下面的按钮时建立或更新，打开页面不会自动运行。第一次可能多花一点时间；以后更新只重算内容有变化的文件。建立成功后会在项目根的 AGENTS.md（DSH 会自动加载）以及 agent.md / project.md 写入一段受管提醒：编程助手自己会先查地图、再读真实源码——以后对话里不用再提「明白」或用工具名。</p>
+          <p>地图只在你点下面的按钮时建立或更新，打开页面不会自动运行。第一次可能多花一点时间；以后更新只重算内容有变化的文件。建立成功后默认只在项目根的 AGENTS.md（DSH 会自动加载）写入受管提醒块（已有 CLAUDE.md / agent.md / project.md 时一并同步）：编程助手自己会先查地图、再读真实源码——以后对话里不用再提「明白」或用工具名。</p>
         </div>
         <span className={`dsw-wiki-status ${stateClass}`}>
           {active ? <Spinner size={12} /> : <span className="dsw-wiki-status-dot" />}

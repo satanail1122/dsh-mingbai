@@ -71,9 +71,11 @@ test('manual map job reports progress, persists status and only then writes the 
   assert.equal(finished.map.stale.count, 0)
   assert.equal(finished.job.result.qml.files, 1)
 
-  const agent = await readFile(path.join(dir, 'agent.md'), 'utf8')
-  assert.match(agent, /MINGBAI-MAP:BEGIN[\s\S]*workspace_wiki_locate[\s\S]*MINGBAI-MAP:END/)
-  assert.match(await readFile(path.join(dir, 'project.md'), 'utf8'), /演示项目/)
+  const agentsMd = await readFile(path.join(dir, 'AGENTS.md'), 'utf8')
+  assert.match(agentsMd, /MINGBAI-MAP:BEGIN[\s\S]*workspace_wiki_locate[\s\S]*MINGBAI-MAP:END/)
+  assert.match(agentsMd, /演示项目/)
+  await assert.rejects(() => readFile(path.join(dir, 'agent.md'), 'utf8'), 'does not create extra agent.md when absent')
+  await assert.rejects(() => readFile(path.join(dir, 'project.md'), 'utf8'), 'does not create extra project.md when absent')
 
   const db = openMapDatabase(path.join(mapDir, 'demo.sqlite'))
   try {

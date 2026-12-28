@@ -36,8 +36,8 @@ export function apply(ctx, config = {}) {
   const store = createContentStore(options)
   const repo = createRepoWiki({ ...options, projects: library.list() })
   const llm = createHostLlm(ctx, config.ai || {})
-  const ai = createAiWiki({ repo, llm, dataDir: config.dataDir, config: { ...(config.ai || {}), baseDir: options.baseDir }, projects: () => library.list(), library })
-  const disposePersonalContext = installPersonalContext(ctx, { library, ai, baseDir: options.baseDir, mapDir, autoRoute: config.autoRoute !== false })
+  const ai = createAiWiki({ repo, llm, dataDir: config.dataDir, mapDir, config: { ...(config.ai || {}), baseDir: options.baseDir }, projects: () => library.list(), library })
+  const disposePersonalContext = installPersonalContext(ctx, { library, ai, baseDir: options.baseDir, mapDir, autoRoute: config.autoRoute !== false, defaultAudience: config.audience === 'developer' ? 'developer' : 'owner' })
   const semanticConfig = resolveSemanticConfig(config, { override: readSemanticOverride(dataDir), bundledZhModel })
   const semble = createSemble({ ...(config.semble || {}), semantic: semanticConfig, env: { ...(config.semble?.env || {}), ...(process.env.SEMBLE_CACHE_LOCATION ? { SEMBLE_CACHE_LOCATION: process.env.SEMBLE_CACHE_LOCATION } : {}) } })
   const semanticCacheRootPath = semanticCacheRoot(semanticConfig)
@@ -49,7 +49,7 @@ export function apply(ctx, config = {}) {
   }
   const translator = createTranslator({ repo, ai, library, llm, semble, baseDir: options.baseDir, mapDir })
   const mapJobs = createMapJobs({ repo, library, mapDir, reminder: config.mapReminder !== false, baseDir: options.baseDir })
-  registerAiTools(ctx, ai, () => library.list().map((project) => project.id), translator, library, { mapDir })
+  registerAiTools(ctx, ai, () => library.list().map((project) => project.id), translator, library, { mapDir, baseDir: options.baseDir })
   try {
     if (typeof ctx.inject === 'function') ctx.inject(['skills'], (rc) => {
       const skills = rc?.skills ?? rc

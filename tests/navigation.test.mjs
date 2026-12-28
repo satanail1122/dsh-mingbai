@@ -77,12 +77,13 @@ test('translator exposes read-only neighbors and impact over the navigation inde
   assert.ok(near.neighbors.some((n) => n.direction === 'upstream' && /activated/.test(n.name)))
   const original = '# 团队约定\n\n块外内容一个字都不要改。\n'
   assert.equal(await readFile(path.join(dir, 'agent.md'), 'utf8'), original, 'read-only map queries must not write the reminder')
-  await assert.rejects(readFile(path.join(dir, 'project.md'), 'utf8'), 'no reminder before a manual build succeeds')
+  await assert.rejects(readFile(path.join(dir, 'AGENTS.md'), 'utf8'), 'no reminder before a manual build succeeds')
   await installMapReminder({ projectRoot: dir, projectId: 'demo', title: 'Demo', revision: 'rev1', nodes: 10, edges: 12 })
   let agent = await readFile(path.join(dir, 'agent.md'), 'utf8')
   assert.ok(agent.startsWith(original))
   assert.match(agent, /MINGBAI-MAP:BEGIN[\s\S]*workspace_wiki_locate[\s\S]*MINGBAI-MAP:END/)
-  assert.match(await readFile(path.join(dir, 'project.md'), 'utf8'), /本项目有「明白」代码地图/)
+  assert.match(await readFile(path.join(dir, 'AGENTS.md'), 'utf8'), /本项目有「明白」代码地图/)
+  await assert.rejects(readFile(path.join(dir, 'project.md'), 'utf8'), 'project.md is not created when absent')
   assert.equal(await readFile(path.join(dir, 'agent.md.mingbai-before-map.bak'), 'utf8'), original)
   await installMapReminder({ projectRoot: dir, projectId: 'demo', title: 'Demo', revision: 'rev2', nodes: 10, edges: 12 })
   agent = await readFile(path.join(dir, 'agent.md'), 'utf8')
@@ -99,12 +100,12 @@ test('agent can call read-only map tools for nodes, neighbors and impact', async
   const tr = createTranslator({ repo, ai: { search: async () => [] }, library, llm: { describe: () => ({ available: false }) }, semble: { describe: () => ({}), search: async () => [], related: async () => [] }, baseDir: root })
   const tools = []
   registerAiTools({ inject(_names, cb) { cb({ tools: { register(def) { tools.push(def); return () => {} } } }) }, effect() {} }, { search: async () => [], read: async () => ({}) }, ['demo'], tr)
-  assert.deepEqual(tools.map((tool) => tool.name), ['workspace_wiki_projects', 'workspace_wiki_search', 'workspace_wiki_read', 'workspace_wiki_locate', 'workspace_wiki_search_nodes', 'workspace_wiki_neighbors', 'workspace_wiki_resources', 'workspace_wiki_contracts', 'workspace_wiki_search_code', 'workspace_wiki_related', 'workspace_wiki_semantic_stats', 'workspace_wiki_region', 'workspace_wiki_verify_change', 'workspace_wiki_change_feedback', 'workspace_wiki_impact'])
+  assert.deepEqual(tools.map((tool) => tool.name), ['workspace_wiki_projects', 'workspace_wiki_wiki', 'workspace_wiki_propose_knowledge', 'workspace_wiki_locate', 'workspace_wiki_search_code', 'workspace_wiki_search_nodes', 'workspace_wiki_neighbors', 'workspace_wiki_resources', 'workspace_wiki_contracts', 'workspace_wiki_verify_change'])
   const found = JSON.parse((await tools.find((tool) => tool.name === 'workspace_wiki_search_nodes').execute({ query: 'openConversationAtSeq' })).text)
   assert.ok(found.nodes.some((node) => node.name === 'openConversationAtSeq'))
   const near = JSON.parse((await tools.find((tool) => tool.name === 'workspace_wiki_neighbors').execute({ file: 'App.qml', symbol: 'navigate' })).text)
   assert.ok(near.neighbors.some((node) => node.name === 'openConversationAtSeq'))
-  const changed = JSON.parse((await tools.find((tool) => tool.name === 'workspace_wiki_impact').execute({ files: ['ChatView.qml'] })).text)
+  const changed = JSON.parse((await tools.find((tool) => tool.name === 'workspace_wiki_verify_change').execute({ files: ['ChatView.qml'] })).text)
   assert.ok(changed.upstream.some((node) => node.name === 'openConversationAtSeq'))
   // The running Agent is inside a project subfolder: projectId can be omitted.
   const bound = []
